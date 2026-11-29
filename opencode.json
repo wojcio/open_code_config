@@ -89,6 +89,21 @@
             "output": 32768
           }
         },
+        "ERNIE-5.5-Flash-Preview": {
+          "name": "ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
         "Inkling-2-Mini-oQ4e-mtp": {
           "name": "Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DSpark · VLM)",
           "modalities": {

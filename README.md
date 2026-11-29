@@ -34,7 +34,7 @@ Provider conventions:
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **30 chat/vision models** configured on the oMLX server (`oMLX 0.8.4` + `Splash 1.7.3-m1`, 186 GB RAM ceiling).
+The `models` list mirrors the **31 chat/vision models** configured on the oMLX server (`oMLX 0.8.5.dev1` + `Splash 1.7.3-m1.1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
@@ -45,8 +45,13 @@ The `models` list mirrors the **30 chat/vision models** configured on the oMLX s
 - `omlx/Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed` (displayed as `"Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)"`, **31.4 tok/s**, vision enabled)
 - `omlx/Step-3.5-Flash-4bit`
 
-### GLM-5.3-Flash 320B MoE (18B Active · Lightning MTP · VLM)
+### GLM-5.3-Flash, Hy4-flash, ERNIE 5.5 & Inkling (MoE · MTP/DSpark/DFlash2)
 - `omlx/GLM-5.3-Flash-oQ4e-mtp` (displayed as `"GLM-5.3-Flash-oQ4e-mtp (GLM 5.3 Flash 320B · 4-bit · Lightning MTP · VLM)"`, 173.9 GB RAM, **25.9–29.9 tok/s**, TTFT **0.17s**, vision enabled)
+- `omlx/Hy4-flash-oQ4h-mtp` (displayed as `"Hy4-flash-oQ4h-mtp (Tencent Hy4-flash · oQ4h · Lightning MTP · VLM)"`, 123.4 GB RAM, **35.7 tok/s**, MTP 84.9%, vision enabled)
+- `omlx/ERNIE-5.5-Flash-Preview` (displayed as `"ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)"`, 162.2 GB RAM, 512 experts top-10, `trust_remote_code: true`, text-only; awaiting fix [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) on M2 Ultra)
+- `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` (displayed as `"Inkling-2-Mini-oQ4e-mtp (SPLASH · DFlash2 · VLM)"`, 23.1 GB RAM, **`Splash 1.7.3-m1.1`**, **74.9 tok/s** avg / **91.6 tok/s** peak, vision enabled)
+- `omlx/Inkling-2-Mini-oQ4e-mtp` (displayed as `"Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DSpark · VLM)"`, 16.6 GB RAM, **52.5 tok/s** avg / **71.6 tok/s** peak, vision enabled)
+- `omlx/Inkling-Small-mxfp4` (displayed as `"Inkling-Small-mxfp4 (Inkling 1 Small · MXFP4 · VLM)"`, 130.6 GB RAM, **40.2 tok/s**, vision enabled)
 *(Note: `GLM-5.3-Flash-oQ2e-mtp` was evaluated and removed on 2026-11-13 in favor of `Qwen3.8-Flash-Next-oQ5e-mtp`.)*
 
 ### Coding & Reasoning
@@ -95,6 +100,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-11-28/29 — oMLX `0.8.5.dev1` (build `3993`), Splash `1.7.3-m1.1` & Add `ERNIE-5.5-Flash-Preview` (**31 Models**)
+- Upgraded Splash to **`1.7.3-m1.1`** (`/opt/homebrew/bin/splash-m1`): `Inkling-2-Mini-oQ4e-mtp-SPLASH` jumped `+30.5%` to **`74.9 tok/s`** avg (peak **`91.6 tok/s`**, `62.2 tok/s` @33k, PASS `122.0s` in `bench_results/20261128_220049`).
+- Added **`ERNIE-5.5-Flash-Preview`** (`baidu/ERNIE-5.5-Flash-Preview`, 162.2 GB FP4+FP8 MoE, bundled DSpark MTP, `trust_remote_code: true`, 256k context) to `opencode.json` and `opencode.json.remote`; filed [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) for M2 Ultra Metal `mx.log2` 1-ULP scale check error on `0.8.5.dev1`.
 
 ### 2026-11-27 — oMLX `0.8.4` (build `3980`), Splash `1.7.3-m1` & Add `Inkling-2-Mini-oQ4e-mtp-SPLASH` (**30 Models**)
 - Upgraded Splash to **`1.7.3-m1`** (`/opt/homebrew/bin/splash-m1`) and downloaded `incoai/Inkling-2-Mini-DFlash2` (`944 MB`).

@@ -5,8 +5,8 @@ Globalne repozytorium konfiguracji dla narzędzia OpenCode CLI (`~/.config/openc
 Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera inferencyjnego oMLX na Apple Silicon (Mac Studio M2 Ultra 192GB).
 
 ## 🏗️ Architektura i Decyzje
-- **Główny provider:** `oMLX` (`oMLX 0.8.4` + `Splash 1.7.3-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
-- **Obsługa modeli:** Pełny zestaw **30 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
+- **Główny provider:** `oMLX` (`oMLX 0.8.5.dev1` + `Splash 1.7.3-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Obsługa modeli:** Pełny zestaw **31 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **Szybkie modele hybrydowe Qwen 3.8 Flash (VLM + FP16 Recast + MTP):** `Qwen3.8-Flash-Next-oQ5e-mtp` (67.5–73.0 tok/s), `Qwen3.8-Flash-Next-oQ6e-mtp` (6-bit, 60.6–63.9 tok/s), `Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (~73.5 tok/s)
   - **Model GLM-5.3-Flash 320B MoE (18B akt./tok, VLM + Lightning MTP):** `GLM-5.3-Flash-oQ4e-mtp` (173.9 GB RAM, 25.9–29.9 tok/s, TTFT 0.17s; wariant `oQ2e-mtp` usunięty 13.11.2026 po testach porównawczych z Qwen 3.8 Flash)
   - **Szybkie modele Gemma 4, Bonsai-2 i Nanbeige 4.3:** `gemma-4-12B-it-oQ8e-mtp` (VLM/Audio, 51.4–68.4 tok/s, 13 GB), `gemma-4-31B-it-oQ6e-mtp` (VLM, 32.4–34.0 tok/s, 26.3 GB), `Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed` (VLM, 2-bit Hadamard, 8.2 GB, 31.4 tok/s), `Nanbeige4.3-33B-MLX-6bit` (okno **512k**, 19.6 tok/s, 25.2 GB)
@@ -29,6 +29,9 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **28–29 Listopada 2026 (oMLX `0.8.5.dev1` build `3993`, Splash `1.7.3-m1.1` oraz dodanie `ERNIE-5.5-Flash-Preview` — 31 modeli):**
+  - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.7.3-m1.1`**: re-test `Inkling-2-Mini-oQ4e-mtp-SPLASH` (`bench_results/20261128_220049`) = **PASS `122.0s`**, nowy rekord **`74.9 tok/s`** śr. (`+30.5%`, szczyt **`91.6 tok/s`**, `62.2 tok/s` @33k).
+  - Dodano **`ERNIE-5.5-Flash-Preview`** (`baidu/ERNIE-5.5-Flash-Preview`, 162.2 GB, FP4+FP8 MoE, bundled DSpark MTP, text-only, 256k kontekstu) do `opencode.json` i `opencode.json.remote` (z zachowaniem `"${OMLX_API_KEY}"` w repo). Zgłoszono bug [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) (M2 Ultra Metal `mx.log2` 1-ULP error w `ernie5_5/loading.py`).
 - **27 Listopada 2026 (oMLX `0.8.4` build `3980`, Splash `1.7.3-m1` oraz dodanie `Inkling-2-Mini-oQ4e-mtp-SPLASH` — 30 modeli):**
   - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.7.3-m1`**, pobrano drafter `incoai/Inkling-2-Mini-DFlash2` (`944 MB`) i dodano **`Inkling-2-Mini-oQ4e-mtp-SPLASH`** do `opencode.json` i `opencode.json.remote`.
   - Benchmark porównawczy (`bench_results/20261127_020000`): natywny `Inkling-2-Mini-oQ4e-mtp` na `oMLX 0.8.4` = **PASS `112.9s`**, **`52.5 tok/s`** śr. (szczyt `71.6`, `16.6 GB` RAM, `5011 zn.`) vs `Inkling-2-Mini-oQ4e-mtp-SPLASH` na `Splash 1.7.3-m1` = **PASS `140.1s`**, **`57.4 tok/s`** śr. (szczyt `68.5`, `23.1 GB` RAM, `3426 zn.`).
