@@ -34,7 +34,7 @@ Provider conventions:
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **31 chat/vision models** configured on the oMLX server (`oMLX 0.8.5.dev1` + `Splash 1.7.3-m1.1`, 186 GB RAM ceiling).
+The `models` list mirrors the **31 chat/vision models** configured on the oMLX server (`oMLX 0.8.5.dev1` + `Splash 1.7.4-m1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
@@ -100,6 +100,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-11-30/12-01 — Splash `1.7.4-m1` Upgrade & 3-Stage Benchmark (`6/6 PASS`)
+- Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.4-m1`** (upstream `1.7.4` sliding-window KV release, crash-safe SSD cache, M1/M2 `#108` +29% 16K prefill on 27B).
+- 3-stage `omlx_bench.sh` (`repo,refactor_tree,bugfix_fs`, `bench_results/20261130_235553`): **`Qwen3.8-27B-Uncensored-MLX-SPLASH`** **3/3 PASS** (`80.5 tok/s` avg, peak **`118.0 tok/s`**, `88.1` / `83.5 tok/s` on CanItEdit); **`Inkling-2-Mini-oQ4e-mtp-SPLASH`** **3/3 PASS** (`95.1 tok/s` on `refactor_tree`, +8.7% vs `1.7.3-m1.1`).
 
 ### 2026-11-28/29 — oMLX `0.8.5.dev1` (build `3993`), Splash `1.7.3-m1.1` & Add `ERNIE-5.5-Flash-Preview` (**31 Models**)
 - Upgraded Splash to **`1.7.3-m1.1`** (`/opt/homebrew/bin/splash-m1`): `Inkling-2-Mini-oQ4e-mtp-SPLASH` jumped `+30.5%` to **`74.9 tok/s`** avg (peak **`91.6 tok/s`**, `62.2 tok/s` @33k, PASS `122.0s` in `bench_results/20261128_220049`).
