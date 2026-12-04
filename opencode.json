@@ -9,6 +9,22 @@
         "apiKey": "${OMLX_API_KEY}"
       },
       "models": {
+        "Qwen4-35B-A3B-oQ8e-mtp": {
+          "name": "Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · Lightning MTP · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
         "Qwen3.8-Flash-Next-oQ5e-mtp": {
           "name": "Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)",
           "modalities": {

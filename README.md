@@ -34,9 +34,10 @@ Provider conventions:
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **33 chat/vision models** configured on the oMLX server (`oMLX 0.8.5rc2` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
+The `models` list mirrors the **34 chat/vision models** configured on the oMLX server (`oMLX 0.8.5` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
+- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · Lightning MTP · VLM)"`, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`147.8 tok/s`** peak, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **60.6–63.9 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
@@ -100,6 +101,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-04 — oMLX `0.8.5` (build `4100`) & Add `Qwen4-35B-A3B-oQ8e-mtp` (**34 Models**, New Speed & Quality Record!)
+- Added **`Qwen4-35B-A3B-oQ8e-mtp`** (`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`, `57.94 GB` RAM with full 23 GB N-gram table in RAM, `trust_remote_code: true`, `activation_fp16_enabled: true`, Lightning MTP, VLM) at the top of `opencode.json` and `opencode.json.remote`.
+- Full 4-stage `omlx_bench.sh --stages all` (`bench_results/20261204_233027`): **4/4 PASS** (`repo` `48.5s / 76.4 tok/s`, `refactor_tree` `36.7s / 125.0 tok/s` peak **`147.8 tok/s`**, `bugfix_fs` `53.2s / 97.3 tok/s`, `bugfix_dpll` `262.1s / 100.8 tok/s` @47k — overall avg **`103.4 tok/s`**!).
 
 ### 2026-12-04 — oMLX `0.8.5rc2` (build `4079`), Splash `1.7.5-m1`, Native `DFlash2` on `Inkling-2-Mini` & Add `flint-v1.1-MLX-8bit` + `Ternary-Bonsai-2.5-27B-mlx-2bit` (**33 Models**)
 - Verified `oMLX 0.8.5rc2` (officially fixed our [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) ERNIE-5.5 M2 Ultra bug) and upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.5-m1`**.
