@@ -105,7 +105,7 @@
           }
         },
         "Inkling-2-Mini-oQ4e-mtp": {
-          "name": "[omlxremote] Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DSpark · VLM)",
+          "name": "[omlxremote] Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DFlash2 · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -170,6 +170,22 @@
         },
         "gemma-4-31B-it-oQ6e-mtp": {
           "name": "[omlxremote] gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "Ternary-Bonsai-2.5-27B-mlx-2bit": {
+          "name": "[omlxremote] Ternary-Bonsai-2.5-27B-mlx-2bit (2-bit Hadamard · 8.3 GB · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -466,6 +482,21 @@
             "input": [
               "text",
               "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "flint-v1.1-MLX-8bit": {
+          "name": "[omlxremote] flint-v1.1-MLX-8bit (Recursive Flint v1.1 · 8-bit · 40B MoE)",
+          "modalities": {
+            "input": [
+              "text"
             ],
             "output": [
               "text"

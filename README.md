@@ -34,7 +34,7 @@ Provider conventions:
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **31 chat/vision models** configured on the oMLX server (`oMLX 0.8.5.dev1` + `Splash 1.7.4-m1`, 186 GB RAM ceiling).
+The `models` list mirrors the **33 chat/vision models** configured on the oMLX server (`oMLX 0.8.5rc2` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
@@ -100,6 +100,11 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-04 — oMLX `0.8.5rc2` (build `4079`), Splash `1.7.5-m1`, Native `DFlash2` on `Inkling-2-Mini` & Add `flint-v1.1-MLX-8bit` + `Ternary-Bonsai-2.5-27B-mlx-2bit` (**33 Models**)
+- Verified `oMLX 0.8.5rc2` (officially fixed our [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) ERNIE-5.5 M2 Ultra bug) and upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.5-m1`**.
+- Switched native **`Inkling-2-Mini-oQ4e-mtp`** to oMLX `DFlash2` (`#5808`): **3/3 PASS** in `310.4s` (`64.5 tok/s` avg, DFlash2 `81.1%` / peak `95.4%` `5.43 tok/cycle`, `16.3 GB` RAM) vs **`Inkling-2-Mini-oQ4e-mtp-SPLASH`** on `Splash 1.7.5-m1`: **3/3 PASS** in `442.4s`, **`97.9 tok/s`** avg (`104.0` / `100.0 tok/s` @70.8k).
+- Added **`flint-v1.1-MLX-8bit`** (`39.4 GiB`, `64.9 tok/s` in `repo`) and **`Ternary-Bonsai-2.5-27B-mlx-2bit`** (`8.26 GB` RAM, VLM, `30.1 tok/s`) to `opencode.json` and `opencode.json.remote`.
 
 ### 2026-11-30/12-01 — Splash `1.7.4-m1` Upgrade & 3-Stage Benchmark (`6/6 PASS`)
 - Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.4-m1`** (upstream `1.7.4` sliding-window KV release, crash-safe SSD cache, M1/M2 `#108` +29% 16K prefill on 27B).
