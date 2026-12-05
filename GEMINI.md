@@ -30,7 +30,7 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
 - **4 Grudnia 2026 (oMLX `0.8.5` build `4100` & rekordowy `Qwen4-35B-A3B-oQ8e-mtp` — 34 modele):**
-  - Dodano **`Qwen4-35B-A3B-oQ8e-mtp`** (`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`, **`57.94 GB`** RAM, 8-bit `oQ8e` + Lightning MTP + `activation_fp16_enabled: true`, VLM) na sam szczyt `opencode.json` i `opencode.json.remote`.
+  - Dodano **`Qwen4-35B-A3B-oQ8e-mtp`** (`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`, **`57.94 GB`** RAM, pełne okno **`1M` (`1 048 576`)**, 8-bit `oQ8e` + Lightning MTP + `activation_fp16_enabled: true`, VLM) na sam szczyt `opencode.json` i `opencode.json.remote`.
   - Pełny 4-etapowy benchmark `--stages all` (`bench_results/20261204_233027`): **4/4 PASS** (`repo` `48.5s`, `refactor_tree` **`36.7s / 125.0 tok/s`**, `bugfix_fs` `53.2s / 97.3 tok/s`, `bugfix_dpll` **`262.1s / 100.8 tok/s`** @47k — śr. **`103.4 tok/s`**, szczyt **`147.8 tok/s`**!).
 - **4 Grudnia 2026 (oMLX `0.8.5rc2`, Splash `1.7.5-m1`, natywny `DFlash2` na `Inkling-2-Mini` oraz dodanie `flint-v1.1-MLX-8bit` i `Ternary-Bonsai-2.5-27B-mlx-2bit` — 33 modele):**
   - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`Splash 1.7.5-m1`**; `oMLX 0.8.5rc2` oficjalnie zamknął nasze zgłoszenie [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) (ERNIE-5.5).

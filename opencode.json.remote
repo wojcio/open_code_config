@@ -10,7 +10,7 @@
       },
       "models": {
         "Qwen4-35B-A3B-oQ8e-mtp": {
-          "name": "[omlxremote] Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · Lightning MTP · VLM)",
+          "name": "[omlxremote] Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -21,7 +21,7 @@
             ]
           },
           "limit": {
-            "context": 262144,
+            "context": 1048576,
             "output": 32768
           }
         },

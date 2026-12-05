@@ -37,7 +37,7 @@ uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
 The `models` list mirrors the **34 chat/vision models** configured on the oMLX server (`oMLX 0.8.5` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
-- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · Lightning MTP · VLM)"`, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`147.8 tok/s`** peak, vision enabled)
+- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **`1M` (`1 048 576`) context**, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`147.8 tok/s`** peak, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **60.6–63.9 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
