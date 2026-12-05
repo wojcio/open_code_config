@@ -46,6 +46,20 @@ Placed at the very top of the `/models` picker in both `opencode.json` and `open
 
 ---
 
+## 🧠 100% Offline Plan → Build Workflow (`Tab` in OpenCode v2.4.5)
+
+Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use OpenCode v2's native `"agents"` block for a completely local, offline two-stage workflow:
+
+- **`plan` agent (read-only architectural planner):** **`Qwen3.8-Flash-Next-oQ6e-mtp`** (`141.1 GB` RAM, 6-bit iMatrix, `256k`, `60–100 tok/s`, VLM) with an embedded `"system"` contract enforcing exact file paths, target symbols/signatures, invariants, explicit Non-Goals, and verification commands (preserving OpenCode's native read-only permissions and `~/.opencode/plan/*` write access).
+- **`build` agent (default primary executor) & top-level `"model"`:** **`Qwen4-35B-A3B-oQ8e-mtp`** (`57.9 GB` RAM, 8-bit `oQ8e`, **`1M` local context**, `103–154 tok/s`, VLM).
+- **`explore` / `general` subagents:** Intentionally left without a hardcoded model so they **inherit the active agent's model** (`0` unwanted swaps mid-phase).
+- **Automatic LRU swap (`oMLX 0.8.5`):** Both models have `is_pinned: false`. Pressing `Tab` (`plan` → `build`) triggers a single clean LRU eviction (`141.1 GB` unloaded in **`1.8s`**, `57.9 GB` `Qwen4` loaded in **`14.6s`** = **`16.4s` total swap**, `0` HTTP 507 errors). Reverse swap (`build` → `plan`) takes **`33.8s`**.
+- **E2E Verification (`refactor_tree` / `CanItEdit 24_tree_abstractions`, 2026-12-05):**
+  - Phase 1 (`--agent plan`, no `--model` flag): `193.6s` *(incl. 34.1s cold load)*, `5` turns on `oQ6e` (`60.3–100.3 tok/s`), `10 835`-char plan, `solution.py` untouched, `0` swaps from `title`/`explore`.
+  - Phase 2 (`--agent build`, no `--model` flag): `193.2s` *(incl. `16.4s` LRU swap)*, `15` turns on `Qwen4` (`18 644` tokens, peak **`153.9 tok/s`**, TTFT `0.47–1.29s`), **100% hidden unit tests PASS**.
+
+---
+
 ## Configured Models
 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
@@ -54,9 +68,9 @@ uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
 The `models` list mirrors the **34 chat/vision models** configured on the oMLX server (`oMLX 0.8.5` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
-- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **`1M` (`1 048 576`) context**, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`147.8 tok/s`** peak, vision enabled)
+- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
-- `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **60.6–63.9 tok/s**, vision enabled)
+- `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **`plan` agent**, **60.3–100.3 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
 - `omlx/gemma-4-12B-it-oQ8e-mtp` (displayed as `"gemma-4-12B-it-oQ8e-mtp (Gemma 4 12B · 8-bit · Lightning MTP · VLM/Audio)"`, **51.4–68.4 tok/s**, vision enabled)
 - `omlx/gemma-4-31B-it-oQ6e-mtp` (displayed as `"gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)"`, **32.4–34.0 tok/s**, vision enabled)
@@ -88,7 +102,7 @@ The `models` list mirrors the **34 chat/vision models** configured on the oMLX s
 - `omlx/Qwen3-235B-A22B-MLX-4bit` (displayed as `"[HDD] Qwen3-235B-A22B-MLX-4bit"`, archived on external USB-C HDD)
 
 ### General & 27B (Splash 1.7.5-m1 vs Native MLX DFlash2)
-- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (displayed as `"Qwen3.8-27B-Uncensored (SPLASH)"`, **default**, vision enabled, **3/3 PASS**, **`80.5 tok/s`** avg / **`118.0 tok/s`** peak in `omlx_bench.sh`)
+- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (displayed as `"Qwen3.8-27B-Uncensored (SPLASH)"`, vision enabled, **3/3 PASS**, **`80.5 tok/s`** avg / **`118.0 tok/s`** peak in `omlx_bench.sh`)
 - `omlx/Qwen3.8-27B-Uncensored-MLX` (displayed as `"Qwen3.8-27B-Uncensored (MLX DFlash2)"`)
 - `omlx/Qwen3.8-27B-FP16_huzar_v1-SPLASH` (displayed as `"[HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)"`, `[HDD]`)
 - `omlx/Qwen3.8-27B-FP16_huzar_v1` (displayed as `"Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)"`)
@@ -120,6 +134,13 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-05 — 100% Offline Plan → Build Agents (`oQ6e` → `Qwen4` 1M) & New Default Model
+- Configured OpenCode v2.4.5 native `"agents"` in `opencode.json` and `opencode.json.remote` (`0` normalization warnings):
+  - `agents.plan`: `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit) + inline executor-ready `"system"` blueprint contract (native read-only permissions & `~/.opencode/plan/*` preserved).
+  - `agents.build` & top-level `"model"`: `Qwen4-35B-A3B-oQ8e-mtp` (`57.9 GB`, `1M` context, `default_agent` remains `build`).
+  - `explore` / `general`: unset so subagents inherit the active agent's model (`0` mid-phase swaps).
+- Verified E2E offline on `refactor_tree` (`CanItEdit 24_tree_abstractions`): Phase 1 (`plan` on `oQ6e`, `193.6s`, `60.3–100.3 tok/s`, file untouched) → automatic oMLX LRU swap (`16.4s`, `0` HTTP 507, `0` title-agent swaps) → Phase 2 (`build` on `Qwen4`, `193.2s`, peak **`153.9 tok/s`**, **100% hidden unit tests PASS**).
 
 ### 2026-12-05 — Local **1M (`1 048 576`) Context** & Leader Highlight for `Qwen4-35B-A3B-oQ8e-mtp`
 - Raised `limit.context` for **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** to full native **`1 048 576` (1M)** tokens (`output: 32 768`) in `opencode.json` and `opencode.json.remote` (matching oMLX and Hermes 1:1; ~57.9 GB weights + ~10–12 GiB 8-bit TurboQuant KV @1M across 10/40 KVCache layers = ~70 GB RAM total).

@@ -541,5 +541,14 @@
       }
     }
   },
-  "model": "omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH"
+  "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp",
+  "agents": {
+    "plan": {
+      "model": "omlx/Qwen3.8-Flash-Next-oQ6e-mtp",
+      "system": "You are the architectural planner preparing an unambiguous execution blueprint for a fast local executor model (Qwen4-35B-A3B, 1M context). Always inspect the actual repository files before proposing changes. Your final plan MUST be concrete and self-contained, specifying: (1) exact file paths ([MODIFY]/[NEW]/[DELETE]) and target symbols/functions, (2) data structures, signatures, invariants, and edge cases, (3) explicit Non-Goals (what must NOT be changed), (4) ordered atomic implementation steps, and (5) exact test/build commands and pass criteria."
+    },
+    "build": {
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp"
+    }
+  }
 }
