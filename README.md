@@ -29,6 +29,23 @@ Provider conventions:
 | `opencode.json.remote` | `omlxremote` | `http://100.123.37.101:8000/v1` |
 
 
+## 🏆 Recommended Leader (1M Local Context): `omlx/Qwen4-35B-A3B-oQ8e-mtp`
+
+Placed at the very top of the `/models` picker in both `opencode.json` and `opencode.json.remote`, **`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`** is the new overall leader of this Mac Studio M2 Ultra (192 GB) setup on **`oMLX 0.8.5` (build `4100`)**:
+
+- **Full local 1M context (`1 048 576` tokens, `32 768` output):** Only **10 of 40 layers** use full KVCache (`~10–12 GiB` @1M with 8-bit TurboQuant KV). Combined with **`57.94 GB`** weights (including the full 23 GB N-gram table resident in RAM, no SSD offload), a full **1M-token session fits in `~70 GB` RAM** (leaving >105 GB headroom under the 186 GB ceiling!).
+- **Multi-stage benchmark leader (`omlx_bench.sh --stages all`, `--variant high --timeout 300`, `2026-12-04`):** **4/4 PASS** in **`406.1s`** total (first tested model to pass all 4 stages including the hard `bugfix_dpll` SAT-solver!) at **`103.4 tok/s`** overall avg / **`147.8 tok/s`** peak (Lightning MTP `75.4%`, up to `5.57 tok/cycle`).
+
+| Model (Dec 2026 Multi-Stage Runs) | Engine | RAM | Score | Avg / Peak `tok/s` | Max Local Context |
+| :--- | :--- | ---: | :---: | :---: | :---: |
+| 🏆 **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** | `oMLX 0.8.5` + MTP + FP16 | `57.9 GB` | **4/4 PASS** *(incl. `bugfix_dpll`)* | **`103.4`** / **`147.8`** | **`1 048 576` (1M)** |
+| `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` | `Splash 1.7.5-m1` + `DFlash2` | `23.1 GB` | **3/3 PASS** *(3/4 in `all`)* | **`97.9`** / **`104.0+`** | `262 144` (256k) |
+| `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` | `Splash 1.7.4-m1` + `DFlash2` | `27.3 GB` | **3/3 PASS** | **`80.5`** / **`118.0`** | `262 144` (256k) |
+| `omlx/Inkling-2-Mini-oQ4e-mtp` | `oMLX 0.8.5rc2` + native `DFlash2` | **`16.3 GB`** | **3/3 PASS** | **`64.5`** / **`73.3+`** | `262 144` (256k) |
+| `omlx/flint-oQ8e` | `oMLX 0.8.5rc2` | `39.4 GB` | **2/3 PASS** | **`65.2`** | `262 144` (256k) |
+
+---
+
 ## Configured Models
 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
@@ -43,20 +60,22 @@ The `models` list mirrors the **34 chat/vision models** configured on the oMLX s
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
 - `omlx/gemma-4-12B-it-oQ8e-mtp` (displayed as `"gemma-4-12B-it-oQ8e-mtp (Gemma 4 12B · 8-bit · Lightning MTP · VLM/Audio)"`, **51.4–68.4 tok/s**, vision enabled)
 - `omlx/gemma-4-31B-it-oQ6e-mtp` (displayed as `"gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)"`, **32.4–34.0 tok/s**, vision enabled)
+- `omlx/Ternary-Bonsai-2.5-27B-mlx-2bit` (displayed as `"Ternary-Bonsai-2.5-27B-mlx-2bit (2-bit Hadamard · 8.3 GB · VLM)"`, **29.7–30.1 tok/s**, vision enabled)
 - `omlx/Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed` (displayed as `"Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)"`, **31.4 tok/s**, vision enabled)
 - `omlx/Step-3.5-Flash-4bit`
 
 ### GLM-5.3-Flash, Hy4-flash, ERNIE 5.5 & Inkling (MoE · MTP/DSpark/DFlash2)
 - `omlx/GLM-5.3-Flash-oQ4e-mtp` (displayed as `"GLM-5.3-Flash-oQ4e-mtp (GLM 5.3 Flash 320B · 4-bit · Lightning MTP · VLM)"`, 173.9 GB RAM, **25.9–29.9 tok/s**, TTFT **0.17s**, vision enabled)
 - `omlx/Hy4-flash-oQ4h-mtp` (displayed as `"Hy4-flash-oQ4h-mtp (Tencent Hy4-flash · oQ4h · Lightning MTP · VLM)"`, 123.4 GB RAM, **35.7 tok/s**, MTP 84.9%, vision enabled)
-- `omlx/ERNIE-5.5-Flash-Preview` (displayed as `"ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)"`, **155.4 GB RAM**, 512 experts top-10, `trust_remote_code: true`, text-only, **24.8 tok/s** avg / **35.1 tok/s** peak / **26.7 tok/s** @23.9k, DSpark MTP **85.1% / 3.08 tok/cycle**, PASS `401.4s` with local [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) fix)
-- `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` (displayed as `"Inkling-2-Mini-oQ4e-mtp (SPLASH · DFlash2 · VLM)"`, 23.1 GB RAM, **`Splash 1.7.3-m1.1`**, **74.9 tok/s** avg / **91.6 tok/s** peak, vision enabled)
-- `omlx/Inkling-2-Mini-oQ4e-mtp` (displayed as `"Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DSpark · VLM)"`, 16.6 GB RAM, **52.5 tok/s** avg / **71.6 tok/s** peak, vision enabled)
+- `omlx/ERNIE-5.5-Flash-Preview` (displayed as `"ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)"`, **155.4 GB RAM**, 512 experts top-10, `trust_remote_code: true`, text-only, **24.8–35.1 tok/s**, DSpark MTP **85.1% / 3.08 tok/cycle**, passed `refactor_tree` & `bugfix_dpll`, [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) fixed upstream in `oMLX 0.8.5`)
+- `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` (displayed as `"Inkling-2-Mini-oQ4e-mtp (SPLASH · DFlash2 · VLM)"`, 23.1 GB RAM, **`Splash 1.7.5-m1`**, **3/3 PASS**, **`97.9 tok/s`** avg / **`104.0 tok/s`** `refactor_tree` / **`100.0 tok/s`** @70.8k, vision enabled)
+- `omlx/Inkling-2-Mini-oQ4e-mtp` (displayed as `"Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DFlash2 · VLM)"`, **16.3 GB RAM**, native oMLX `DFlash2` `#5808`, **3/3 PASS** in `310.4s`, **`64.5 tok/s`** avg, DFlash2 `81.1%` / peak `5.43 tok/cycle`, vision enabled)
 - `omlx/Inkling-Small-mxfp4` (displayed as `"Inkling-Small-mxfp4 (Inkling 1 Small · MXFP4 · VLM)"`, 130.6 GB RAM, **40.2 tok/s**, vision enabled)
 *(Note: `GLM-5.3-Flash-oQ2e-mtp` was evaluated and removed on 2026-11-13 in favor of `Qwen3.8-Flash-Next-oQ5e-mtp`.)*
 
 ### Coding & Reasoning
-- `omlx/flint-oQ8e` (**54.8–74.1 tok/s**)
+- `omlx/flint-v1.1-MLX-8bit` (39.4 GiB, 8-bit MoE, `64.9 tok/s` in `repo`)
+- `omlx/flint-oQ8e` (**63.5–74.1 tok/s**, `2/3 PASS` in `CanItEdit`)
 - `omlx/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` (displayed as `"Qwen3.8-27B-Coder390 (VLM · MTP)"`, vision enabled)
 - `omlx/Nanbeige4.3-33B-MLX-6bit` (displayed as `"Nanbeige4.3-33B-MLX-6bit (Dense 33B · 512k Context)"`, **512k context**, 19.6 tok/s)
 - `omlx/DeepSeek-V4-Flash-0731-AWQ`
@@ -68,13 +87,13 @@ The `models` list mirrors the **34 chat/vision models** configured on the oMLX s
 - `omlx/Qwen3.5-122B-A10B-MLX-9bit` (displayed as `"[HDD] Qwen3.5-122B-A10B-MLX-9bit"`, archived on external USB-C HDD)
 - `omlx/Qwen3-235B-A22B-MLX-4bit` (displayed as `"[HDD] Qwen3-235B-A22B-MLX-4bit"`, archived on external USB-C HDD)
 
-### General & 27B (Splash 1.6.1-m1.1 vs Native MLX DFlash2)
-- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (displayed as `"Qwen3.8-27B-Uncensored (SPLASH)"`, **default**, vision enabled, `69.2 tok/s` avg in `omlx_bench.sh`)
+### General & 27B (Splash 1.7.5-m1 vs Native MLX DFlash2)
+- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (displayed as `"Qwen3.8-27B-Uncensored (SPLASH)"`, **default**, vision enabled, **3/3 PASS**, **`80.5 tok/s`** avg / **`118.0 tok/s`** peak in `omlx_bench.sh`)
 - `omlx/Qwen3.8-27B-Uncensored-MLX` (displayed as `"Qwen3.8-27B-Uncensored (MLX DFlash2)"`)
 - `omlx/Qwen3.8-27B-FP16_huzar_v1-SPLASH` (displayed as `"[HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)"`, `[HDD]`)
 - `omlx/Qwen3.8-27B-FP16_huzar_v1` (displayed as `"Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)"`)
 
-SPLASH variants are separate model IDs exposed by the oMLX server (`external_engine: "splash"` running `Splash 1.6.1-m1.1` with DFlash2 speculative decoding), so they are configured as their own entries rather than OpenCode `variants` (which cannot change the `modelID` sent to the server). The helper drafter checkpoint `Qwen3.8-27B-DFlash2` (`DFlash2DraftModel`) is excluded from the chat picker.
+SPLASH variants are separate model IDs exposed by the oMLX server (`external_engine: "splash"` running **`Splash 1.7.5-m1`** with DFlash2 speculative decoding), so they are configured as their own entries rather than OpenCode `variants` (which cannot change the `modelID` sent to the server). Helper drafter checkpoints (`Qwen3.8-27B-DFlash2`, `Inkling-2-Mini-DFlash2`) are excluded from the chat picker.
 
 ### Vision / OCR
 - `omlx/UI-Venus-1.5-30B-A3B-qx86-hi-mlx` (vision / UI automation)
@@ -101,6 +120,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-05 — Local **1M (`1 048 576`) Context** & Leader Highlight for `Qwen4-35B-A3B-oQ8e-mtp`
+- Raised `limit.context` for **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** to full native **`1 048 576` (1M)** tokens (`output: 32 768`) in `opencode.json` and `opencode.json.remote` (matching oMLX and Hermes 1:1; ~57.9 GB weights + ~10–12 GiB 8-bit TurboQuant KV @1M across 10/40 KVCache layers = ~70 GB RAM total).
+- Updated `README.md` & `GEMINI.md` with the December multi-stage benchmark matrix (`4/4 PASS`, `103.4 tok/s` avg / `147.8` peak) and designated **`Qwen4-35B-A3B-oQ8e-mtp`** as the recommended local 1M-context leader.
 
 ### 2026-12-04 — oMLX `0.8.5` (build `4100`) & Add `Qwen4-35B-A3B-oQ8e-mtp` (**34 Models**, New Speed & Quality Record!)
 - Added **`Qwen4-35B-A3B-oQ8e-mtp`** (`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`, `57.94 GB` RAM with full 23 GB N-gram table in RAM, `trust_remote_code: true`, `activation_fp16_enabled: true`, Lightning MTP, VLM) at the top of `opencode.json` and `opencode.json.remote`.
