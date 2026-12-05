@@ -57,6 +57,7 @@ Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use 
 - **E2E Verification (`refactor_tree` / `CanItEdit 24_tree_abstractions`, 2026-12-05):**
   - Phase 1 (`--agent plan`, no `--model` flag): `193.6s` *(incl. 34.1s cold load)*, `5` turns on `oQ6e` (`60.3–100.3 tok/s`), `10 835`-char plan, `solution.py` untouched, `0` swaps from `title`/`explore`.
   - Phase 2 (`--agent build`, no `--model` flag): `193.2s` *(incl. `16.4s` LRU swap)*, `15` turns on `Qwen4` (`18 644` tokens, peak **`153.9 tok/s`**, TTFT `0.47–1.29s`), **100% hidden unit tests PASS**.
+- 📄 **Full Case Study Report (PL):** 👉 **[Qwen4 na oMLX (`Qwen4.md`)](Qwen4.md)**
 
 ---
 
@@ -140,7 +141,7 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - `agents.plan`: `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit) + inline executor-ready `"system"` blueprint contract (native read-only permissions & `~/.opencode/plan/*` preserved).
   - `agents.build` & top-level `"model"`: `Qwen4-35B-A3B-oQ8e-mtp` (`57.9 GB`, `1M` context, `default_agent` remains `build`).
   - `explore` / `general`: unset so subagents inherit the active agent's model (`0` mid-phase swaps).
-- Verified E2E offline on `refactor_tree` (`CanItEdit 24_tree_abstractions`): Phase 1 (`plan` on `oQ6e`, `193.6s`, `60.3–100.3 tok/s`, file untouched) → automatic oMLX LRU swap (`16.4s`, `0` HTTP 507, `0` title-agent swaps) → Phase 2 (`build` on `Qwen4`, `193.2s`, peak **`153.9 tok/s`**, **100% hidden unit tests PASS**).
+- Verified E2E offline on `refactor_tree` (`CanItEdit 24_tree_abstractions`): Phase 1 (`plan` on `oQ6e`, `193.6s`, `60.3–100.3 tok/s`, file untouched) → automatic oMLX LRU swap (`16.4s`, `0` HTTP 507, `0` title-agent swaps) → Phase 2 (`build` on `Qwen4`, `193.2s`, peak **`153.9 tok/s`**, **100% hidden unit tests PASS**). Published full case study report in **[`Qwen4.md`](Qwen4.md)**.
 
 ### 2026-12-05 — Local **1M (`1 048 576`) Context** & Leader Highlight for `Qwen4-35B-A3B-oQ8e-mtp`
 - Raised `limit.context` for **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** to full native **`1 048 576` (1M)** tokens (`output: 32 768`) in `opencode.json` and `opencode.json.remote` (matching oMLX and Hermes 1:1; ~57.9 GB weights + ~10–12 GiB 8-bit TurboQuant KV @1M across 10/40 KVCache layers = ~70 GB RAM total).

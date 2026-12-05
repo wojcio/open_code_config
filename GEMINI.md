@@ -31,12 +31,13 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `opencode.json.remote` | Konfiguracja dla maszyn zdalnych/laptopa (baseURL: http://100.123.37.101:8000/v1) |
 | `.gitignore` | Ignorowanie lokalnych zależności (node_modules, pliki lock) oraz kopii zapasowych (*.bak) |
 | `README.md` | Dokumentacja użycia i spis modeli |
+| `Qwen4.md` | Case study „Qwen4 na oMLX” (1M kontekstu, `--stages all` oraz pilotaż offline `Plan → Build`) |
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
 - **5 Grudnia 2026 (100% lokalny workflow `plan` → `build` w OpenCode v2.4.5 & zmiana domyślnego modelu na `Qwen4-35B-A3B-oQ8e-mtp`):**
   - Skonfigurowano natywny blok `"agents"` w `opencode.json` i `opencode.json.remote` (`0` ostrzeżeń normalizacji): `plan` = `Qwen3.8-Flash-Next-oQ6e-mtp` (z inline kontraktem `"system"`), `build` oraz top-level `"model"` = `Qwen4-35B-A3B-oQ8e-mtp` (`default_agent` = `build`, `explore`/`general` dziedziczą model aktywnego agenta).
-  - Przeprowadzono pełny test pilotażowy E2E offline na `refactor_tree` (`CanItEdit 24_tree_abstractions`): Faza `plan` (`oQ6e`, `193.6s`, `60.3–100.3 tok/s`, plik nietknięty) → 1× automatyczny swap LRU (`16.4s`, `0` błędów `HTTP 507`, `0` swapów z agenta `title`, powrót `Qwen4 → oQ6e` w `33.8s`) → Faza `build` (`Qwen4`, `193.2s`, 15 tur, szczyt **`153.9 tok/s`**, **100% ukrytych testów PASS**).
+  - Przeprowadzono pełny test pilotażowy E2E offline na `refactor_tree` (`CanItEdit 24_tree_abstractions`): Faza `plan` (`oQ6e`, `193.6s`, `60.3–100.3 tok/s`, plik nietknięty) → 1× automatyczny swap LRU (`16.4s`, `0` błędów `HTTP 507`, `0` swapów z agenta `title`, powrót `Qwen4 → oQ6e` w `33.8s`) → Faza `build` (`Qwen4`, `193.2s`, 15 tur, szczyt **`153.9 tok/s`**, **100% ukrytych testów PASS**). Opublikowano pełny raport case study w [`Qwen4.md`](Qwen4.md).
 - **5 Grudnia 2026 (Lokalny kontekst `1M` i wskazanie `Qwen4-35B-A3B-oQ8e-mtp` jako lidera w dokumentacji):**
   - Zaktualizowano [`README.md`](README.md) i [`GEMINI.md`](GEMINI.md) o zbiorczą tabelę grudniowych wyników wieloetapowych benchmarków (`4/4 PASS`, `103.4 tok/s` śr. / `147.8` szczyt) oraz wskazano **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** jako lidera konfiguracji z lokalnym oknem **`1 048 576` (1M)** tokenów (`~70 GB` RAM przy 1M); zsynchronizowano również opisy `Splash 1.7.5-m1`, `Inkling-2-Mini` (`DFlash2`), `flint-v1.1-MLX-8bit` i `Ternary-Bonsai-2.5-27B-mlx-2bit`.
 - **4 Grudnia 2026 (oMLX `0.8.5` build `4100` & rekordowy `Qwen4-35B-A3B-oQ8e-mtp` — 34 modele):**
