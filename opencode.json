@@ -25,6 +25,22 @@
             "output": 32768
           }
         },
+        "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": {
+          "name": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
         "Qwen3.8-Flash-Next-oQ5e-mtp": {
           "name": "Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)",
           "modalities": {
@@ -490,6 +506,22 @@
           "limit": {
             "context": 128000,
             "output": 16384
+          }
+        },
+        "granite-docling-v2-2b-mlx": {
+          "name": "granite-docling-v2-2b-mlx (IBM Granite Docling v2 · 8-bit MLX · OCR)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
           }
         },
         "Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {

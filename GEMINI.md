@@ -5,9 +5,9 @@ Globalne repozytorium konfiguracji dla narzędzia OpenCode CLI (`~/.config/openc
 Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera inferencyjnego oMLX na Apple Silicon (Mac Studio M2 Ultra 192GB).
 
 ## 🏗️ Architektura i Decyzje
-- **Główny provider:** `oMLX` (`oMLX 0.8.5` + `Splash 1.7.5-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
-- **Obsługa modeli:** Pełny zestaw **34 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
-  - **🏆 Nowy lider konfiguracji (domyślny model & agent `build`, lokalny kontekst `1 048 576 / 1M`):** `Qwen4-35B-A3B-oQ8e-mtp` (`57.94 GB` RAM z pełną tablicą N-gram 23 GB + `~10–12 GiB` 8-bit TurboQuant KV @1M na 10/40 warstwach KVCache = `~70 GB` RAM łącznie; **4/4 PASS** w `omlx_bench.sh --stages all`, **`103.4 tok/s`** śr. / **`153.9 tok/s`** szczyt w E2E, VLM, na samej górze `/models`)
+- **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.7.7-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Obsługa modeli:** Pełny zestaw **36 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
+  - **🏆 Nowy lider konfiguracji (domyślny model & agent `build`, lokalny kontekst `1 048 576 / 1M`):** `Qwen4-35B-A3B-oQ8e-mtp` (`57.2 GB` RAM + `DFlash2` `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** w `401.4s`, `2.83 tok/cykl`, szczyt **`153.9 tok/s`** w E2E) oraz odcenzurowany **`Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** (`34.0 GB` RAM, `1M`, `DFlash2`, **3/3 PASS** w `141.2s`, śr. **`105.8 tok/s`**, rekord szczytowy **`178.4 tok/s`**!)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
     - `agents.plan` → `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit, `256k`, `60.3–100.3 tok/s`) z wbudowanym kontraktem `"system"` dla egzekutora `Qwen4` (zachowane natywne uprawnienia read-only + `~/.opencode/plan/*`).
     - `agents.build` & top-level `"model"` → `Qwen4-35B-A3B-oQ8e-mtp` (`default_agent` pozostaje `build`); `explore`/`general` bez nadpisania (dziedziczą model aktywnego agenta = `0` swapów w trakcie fazy).
@@ -21,7 +21,7 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
     - `Qwen3.8-27B-Uncensored-MLX-SPLASH` (`Qwen3.8-27B-Uncensored (SPLASH)`, VLM; **3/3 PASS**, **`80.5 tok/s`** śr. / **`118.0 tok/s`** szczyt) oraz `Qwen3.8-27B-Uncensored-MLX` (`Qwen3.8-27B-Uncensored (MLX DFlash2)`)
     - `[HDD] Qwen3.8-27B-FP16_huzar_v1-SPLASH` (`[HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)`, przeniesiony na archiwum HDD) oraz `Qwen3.8-27B-FP16_huzar_v1` (`Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)`)
   - **Archiwum na zewnętrznym dysku HDD (`[HDD]`):** `Qwen3.8-27B-FP16_huzar_v1-SPLASH`, `Qwen3.5-122B-A10B-MLX-9bit`, `Qwen3-Coder-Next-MLX-9bit`, `Qwen3-235B-A22B-MLX-4bit` (podlinkowane z `/Volumes/Seagate_Expansion_Drive/LLM`)
-  - **Pozostałe modele i Vision / OCR:** `MiniMax-M3-ConfigI-MLX` (VLM), `Step-3.5-Flash-4bit`, `Laguna-S-2.1-MLX-8bit`, `Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`, `UI-Venus-1.5-30B-A3B-qx86-hi-mlx`, `olmOCR-2-7B-1025-8bit`, `Unlimited-OCR-8bit`
+  - **Pozostałe modele i Vision / OCR:** `MiniMax-M3-ConfigI-MLX` (VLM), `Step-3.5-Flash-4bit`, `Laguna-S-2.1-MLX-8bit`, `Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`, `UI-Venus-1.5-30B-A3B-qx86-hi-mlx`, `olmOCR-2-7B-1025-8bit`, `Unlimited-OCR-8bit`, `granite-docling-v2-2b-mlx` (IBM 8-bit MLX OCR, `2.85 GB`, `128k`, `49.9 tok/s`)
 - **Pojedynczy plik konfiguracyjny:** Użycie wyłącznie `opencode.json` (wykluczenie `opencode.jsonc`), aby zapobiec konfliktom i niepożądanemu blokowaniu providerów.
 
 ## 📁 Struktura Plików
@@ -35,6 +35,9 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **7 Grudnia 2026 (oMLX `0.8.6rc1`, Splash `1.7.7-m1.1`, `DFlash2` dla `Qwen4` & dodanie `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` + `granite-docling-v2-2b-mlx` — 36 modeli):**
+  - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.7.7-m1.1`** i włączono **`RadixArk/Qwen4-35B-A3B-Dflash2`** w `oMLX 0.8.6rc1`: `Qwen4-35B-A3B-oQ8e-mtp` zaliczył **4/4 PASS** w **`401.4s`** (`2.83 tok/cykl`, `bugfix_fs` `25.5s`).
+  - Dodano **`Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** (`34.0 GB` RAM, `1M`, `DFlash2`, **3/3 PASS** w `141.2s`, śr. **`105.8 tok/s`**, nowy rekord maszyny **`178.4 tok/s`**!) oraz **`granite-docling-v2-2b-mlx`** (`2.85 GB` RAM, `128k`, `49.9 tok/s`) do `opencode.json` i `opencode.json.remote` (z zachowaniem `"${OMLX_API_KEY}"` w repo).
 - **5 Grudnia 2026 (100% lokalny workflow `plan` → `build` w OpenCode v2.4.5 & zmiana domyślnego modelu na `Qwen4-35B-A3B-oQ8e-mtp`):**
   - Skonfigurowano natywny blok `"agents"` w `opencode.json` i `opencode.json.remote` (`0` ostrzeżeń normalizacji): `plan` = `Qwen3.8-Flash-Next-oQ6e-mtp` (z inline kontraktem `"system"`), `build` oraz top-level `"model"` = `Qwen4-35B-A3B-oQ8e-mtp` (`default_agent` = `build`, `explore`/`general` dziedziczą model aktywnego agenta).
   - Przeprowadzono pełny test pilotażowy E2E offline na `refactor_tree` (`CanItEdit 24_tree_abstractions`): Faza `plan` (`oQ6e`, `193.6s`, `60.3–100.3 tok/s`, plik nietknięty) → 1× automatyczny swap LRU (`16.4s`, `0` błędów `HTTP 507`, `0` swapów z agenta `title`, powrót `Qwen4 → oQ6e` w `33.8s`) → Faza `build` (`Qwen4`, `193.2s`, 15 tur, szczyt **`153.9 tok/s`**, **100% ukrytych testów PASS**). Opublikowano pełny raport case study w [`Qwen4.md`](Qwen4.md).

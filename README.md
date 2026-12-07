@@ -38,7 +38,8 @@ Placed at the very top of the `/models` picker in both `opencode.json` and `open
 
 | Model (Dec 2026 Multi-Stage Runs) | Engine | RAM | Score | Avg / Peak `tok/s` | Max Local Context |
 | :--- | :--- | ---: | :---: | :---: | :---: |
-| 🏆 **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** | `oMLX 0.8.5` + MTP + FP16 | `57.9 GB` | **4/4 PASS** *(incl. `bugfix_dpll`)* | **`103.4`** / **`147.8`** | **`1 048 576` (1M)** |
+| 🏆 **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** (`DFlash2`) | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | `57.2 GB` | **4/4 PASS** *(`401.4s`, incl. `bugfix_dpll`)* | **`99.0–103.4`** / **`153.9`** | **`1 048 576` (1M)** |
+| 🔓 **`omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | **`34.0 GB`** | **3/3 PASS** *(`141.2s`, `bugfix_fs` `19.9s`)* | **`105.8`** / **`178.4`** | **`1 048 576` (1M)** |
 | `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` | `Splash 1.7.5-m1` + `DFlash2` | `23.1 GB` | **3/3 PASS** *(3/4 in `all`)* | **`97.9`** / **`104.0+`** | `262 144` (256k) |
 | `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` | `Splash 1.7.4-m1` + `DFlash2` | `27.3 GB` | **3/3 PASS** | **`80.5`** / **`118.0`** | `262 144` (256k) |
 | `omlx/Inkling-2-Mini-oQ4e-mtp` | `oMLX 0.8.5rc2` + native `DFlash2` | **`16.3 GB`** | **3/3 PASS** | **`64.5`** / **`73.3+`** | `262 144` (256k) |
@@ -66,10 +67,11 @@ Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **34 chat/vision models** configured on the oMLX server (`oMLX 0.8.5` + `Splash 1.7.5-m1`, 186 GB RAM ceiling).
+The `models` list mirrors the **36 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.7.7-m1.1`, 186 GB RAM ceiling).
 
-### Flash & Speed (VLM + FP16 Activation Recast + Lightning MTP)
-- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.9 GB` RAM**, **4/4 PASS** in `--stages all` incl. `bugfix_dpll`, **`103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
+### Flash & Speed (VLM + FP16 Activation Recast + DFlash2 / Lightning MTP)
+- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.2 GB` RAM**, `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** in **`401.4s`**, `2.83 tok/cykl`, **`99.0–103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
+- `omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (displayed as `"Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)"`, **`1M` context**, **`34.0 GB` RAM**, `DFlash2`, **3/3 PASS** in `141.2s`, **`105.8 tok/s`** avg / **record peak `178.4 tok/s`**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **`plan` agent**, **60.3–100.3 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
@@ -114,6 +116,7 @@ SPLASH variants are separate model IDs exposed by the oMLX server (`external_eng
 - `omlx/UI-Venus-1.5-30B-A3B-qx86-hi-mlx` (vision / UI automation)
 - `omlx/Unlimited-OCR-8bit` (vision, 32k context)
 - `omlx/olmOCR-2-7B-1025-8bit` (vision, 128k context)
+- `omlx/granite-docling-v2-2b-mlx` (displayed as `"granite-docling-v2-2b-mlx (IBM Granite Docling v2 · 8-bit MLX · OCR)"`, **`2.85 GB` RAM**, 128k context, `49.9 tok/s`, DocLang OCR)
 
 ### Other
 - `omlx/Laguna-S-2.1-MLX-8bit`
@@ -135,6 +138,13 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-07 — oMLX `0.8.6rc1` (build `4147`), Splash `1.7.7-m1.1`, `Qwen4` `DFlash2` (`178.4 tok/s` Peak!) & Add `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` + `granite-docling-v2-2b-mlx` (**36 Models**)
+- Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.7-m1.1`** and enabled **`RadixArk/Qwen4-35B-A3B-Dflash2`** (`0.79 GB`) on `oMLX 0.8.6rc1`:
+  - `Qwen4-35B-A3B-oQ8e-mtp` + `DFlash2`: **4/4 PASS** in **`401.4s`** (`2.83 tok/cycle`, `bugfix_fs` `25.5s`, `repo` `35.9s`, `57.2 GB` RAM).
+  - Added **`Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** (`dsif2012`, `34.0 GB` RAM, `1M` context, `DFlash2`, VLM): **3/3 PASS** in `141.2s` (`bugfix_fs` **`19.9s`**!), **`105.8 tok/s`** avg, **new machine peak `178.4 tok/s`**!
+  - Added **`granite-docling-v2-2b-mlx`** (`ibm-granite`, official 8-bit MLX VLM, `2.85 GB` RAM, `128k` context, `49.9 tok/s`).
+  - Also downloaded `sliderforthewin/Looped-Qwen4-35B-A3B` (`0.35 GB` adapter for `Splash 1.7.7-m1.1`).
 
 ### 2026-12-05 — 100% Offline Plan → Build Agents (`oQ6e` → `Qwen4` 1M) & New Default Model
 - Configured OpenCode v2.4.5 native `"agents"` in `opencode.json` and `opencode.json.remote` (`0` normalization warnings):
