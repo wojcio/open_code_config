@@ -41,7 +41,6 @@ Placed at the very top of the `/models` picker in both `opencode.json` and `open
 | 🏆 **`omlx/Qwen4-35B-A3B-oQ8e-mtp`** (`DFlash2`) | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | `57.2 GB` | **4/4 PASS** *(`401.4s`, incl. `bugfix_dpll`)* | **`99.0–103.4`** / **`153.9`** | **`1 048 576` (1M)** |
 | 🔓 **`omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | **`34.0 GB`** | **3/3 PASS** *(`141.2s`, `bugfix_fs` `19.9s`)* | **`105.8`** / **`178.4`** | **`1 048 576` (1M)** |
 | 🔓 **`omlx/Qwen4-35B-A3B-abliterated-MLX-43GB`** | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | `41.7 GB` | **3/3 PASS** *(`140.1s`, only `11` turns)* | `81.9` / **`105.6`** | **`1 048 576` (1M)** |
-| 🔓 **`omlx/Qwen4-35B-A3B-abliterated-MLX-34GB`** | `oMLX 0.8.6rc1` + `DFlash2` + FP16 | **`33.1 GB`** | **3/3 PASS** *(`145.3s`)* | **`89.3`** / **`135.2`** | **`1 048 576` (1M)** |
 | `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` | `Splash 1.7.5-m1` + `DFlash2` | `23.1 GB` | **3/3 PASS** *(3/4 in `all`)* | **`97.9`** / **`104.0+`** | `262 144` (256k) |
 | `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` | `Splash 1.7.4-m1` + `DFlash2` | `27.3 GB` | **3/3 PASS** | **`80.5`** / **`118.0`** | `262 144` (256k) |
 | `omlx/Inkling-2-Mini-oQ4e-mtp` | `oMLX 0.8.5rc2` + native `DFlash2` | **`16.3 GB`** | **3/3 PASS** | **`64.5`** / **`73.3+`** | `262 144` (256k) |
@@ -69,13 +68,12 @@ Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **38 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.7.7-m1.1`, 186 GB RAM ceiling).
+The `models` list mirrors the **37 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.7.7-m1.1`, 186 GB RAM ceiling).
 
 ### Flash & Speed (VLM + FP16 Activation Recast + DFlash2 / Lightning MTP)
 - `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.2 GB` RAM**, `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** in **`401.4s`**, `2.83 tok/cykl`, **`99.0–103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
 - `omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (displayed as `"Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)"`, **`1M` context**, **`34.0 GB` RAM**, `DFlash2`, **3/3 PASS** in `141.2s`, **`105.8 tok/s`** avg / **record peak `178.4 tok/s`**, vision enabled)
 - `omlx/Qwen4-35B-A3B-abliterated-MLX-43GB` (OrcaRouter mixed **5/6/8-bit**, **`1M` context**, **`41.7 GB` RAM**, `DFlash2`, text-only, **3/3 PASS** in **`140.1s`** / only `11` turns, `81.9` avg / `105.6 tok/s` peak)
-- `omlx/Qwen4-35B-A3B-abliterated-MLX-34GB` (OrcaRouter mixed **4/5/6/8-bit**, **`1M` context**, **`33.1 GB` RAM**, `DFlash2`, text-only, **3/3 PASS** in `145.3s`, `89.3` avg / **`135.2 tok/s`** peak)
 - `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **`plan` agent**, **60.3–100.3 tok/s**, vision enabled)
 - `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
@@ -143,10 +141,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
 
 ## Changelog
 
-### 2026-12-08 — Add Both Original `orcarouter/Qwen4-35B-A3B-abliterated-MLX` (`43GB` & `34GB`, **38 Models**)
-- Moved both `orcarouter` abliterated Qwen 4 variants into `~/.lmstudio/models/orcarouter/`, configured `1M` context + `DFlash2` in `opencode.json` and `opencode.json.remote`, and benchmarked (`--stages repo,refactor_tree,bugfix_fs`):
-  - **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB` RAM, mixed 5/6/8-bit, zero 4-bit layers): **3/3 PASS** in **`140.1s`** (fewest total turns: `11`, `refactor_tree` `43.1s` / 4 turns, `81.9` avg / `105.6 tok/s` peak).
-  - **`Qwen4-35B-A3B-abliterated-MLX-34GB`** (`33.1 GB` RAM, mixed 4/5/6/8-bit): **3/3 PASS** in `145.3s` (`89.3` avg / **`135.2 tok/s`** peak).
+### 2026-12-08 — Keep `orcarouter/Qwen4-35B-A3B-abliterated-MLX-43GB` & Remove `34GB` (**37 Models**)
+- Benchmarked both `orcarouter` abliterated Qwen 4 variants with `1M` context + `DFlash2`:
+  - **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB` RAM, mixed 5/6/8-bit, zero 4-bit layers): **3/3 PASS** in **`140.1s`** (fewest total turns: `11`, `refactor_tree` `43.1s` / 4 turns, `81.9` avg / `105.6 tok/s` peak) — **kept**.
+  - **`Qwen4-35B-A3B-abliterated-MLX-34GB`** (`33.1 GB` RAM, `3/3 PASS` in `145.3s`, `89.3` avg / `135.2 tok/s` peak) — **deleted from SSD and configs** (`+33.8 GB` freed; strictly dominated by `43GB` and `Uncensored-oQ4e-mtp` VLM).
 
 ### 2026-12-07 — oMLX `0.8.6rc1` (build `4147`), Splash `1.7.7-m1.1`, `Qwen4` `DFlash2` (`178.4 tok/s` Peak!) & Add `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` + `granite-docling-v2-2b-mlx` (**36 Models**)
 - Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.7-m1.1`** and enabled **`RadixArk/Qwen4-35B-A3B-Dflash2`** (`0.79 GB`) on `oMLX 0.8.6rc1`:

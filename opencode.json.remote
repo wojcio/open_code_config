@@ -56,21 +56,6 @@
             "output": 32768
           }
         },
-        "Qwen4-35B-A3B-abliterated-MLX-34GB": {
-          "name": "[omlxremote] Qwen4-35B-A3B-abliterated-MLX-34GB (Qwen 4 35B-A3B · Abliterated · 4/5/8-bit · 1M · DFlash2)",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 32768
-          }
-        },
         "Qwen3.8-Flash-Next-oQ5e-mtp": {
           "name": "[omlxremote] Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)",
           "modalities": {
