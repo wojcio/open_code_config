@@ -584,6 +584,21 @@
             "context": 262144,
             "output": 32768
           }
+        },
+        "kev-9b-8bit": {
+          "name": "kev-9b-8bit (Qwen3.5-9B Decision/Classifier · 8-bit MLX)",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 4096
+          }
         }
       }
     }
