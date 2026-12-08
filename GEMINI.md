@@ -6,8 +6,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 
 ## 🏗️ Architektura i Decyzje
 - **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.7.7-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
-- **Obsługa modeli:** Pełny zestaw **36 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
-  - **🏆 Nowy lider konfiguracji (domyślny model & agent `build`, lokalny kontekst `1 048 576 / 1M`):** `Qwen4-35B-A3B-oQ8e-mtp` (`57.2 GB` RAM + `DFlash2` `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** w `401.4s`, `2.83 tok/cykl`, szczyt **`153.9 tok/s`** w E2E) oraz odcenzurowany **`Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** (`34.0 GB` RAM, `1M`, `DFlash2`, **3/3 PASS** w `141.2s`, śr. **`105.8 tok/s`**, rekord szczytowy **`178.4 tok/s`**!)
+- **Obsługa modeli:** Pełny zestaw **38 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
+  - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `57.2 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`153.9 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz oba oryginalne `orcarouter` Abliterated: **`abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`) i **`abliterated-MLX-34GB`** (`33.1 GB`, mixed 4/5/8-bit, **3/3 PASS** w `145.3s`, `89.3–135.2 tok/s`)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
     - `agents.plan` → `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit, `256k`, `60.3–100.3 tok/s`) z wbudowanym kontraktem `"system"` dla egzekutora `Qwen4` (zachowane natywne uprawnienia read-only + `~/.opencode/plan/*`).
     - `agents.build` & top-level `"model"` → `Qwen4-35B-A3B-oQ8e-mtp` (`default_agent` pozostaje `build`); `explore`/`general` bez nadpisania (dziedziczą model aktywnego agenta = `0` swapów w trakcie fazy).
@@ -35,6 +35,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **8 Grudnia 2026 (Dodanie obu oryginalnych `orcarouter/Qwen4-35B-A3B-abliterated-MLX` — `43GB` i `34GB`, 38 modeli):**
+  - Dodano `Qwen4-35B-A3B-abliterated-MLX-43GB` (`41.7 GB`, mixed 5/6/8-bit, `1M`, `DFlash2`, **3/3 PASS** w **`140.1s`**, tylko `11` tur, `81.9–105.6 tok/s`) oraz `Qwen4-35B-A3B-abliterated-MLX-34GB` (`33.1 GB`, mixed 4/5/8-bit, `1M`, `DFlash2`, **3/3 PASS** w `145.3s`, `89.3–135.2 tok/s`) do `opencode.json` i `opencode.json.remote` (z zachowaniem `"${OMLX_API_KEY}"` w repo).
 - **7 Grudnia 2026 (oMLX `0.8.6rc1`, Splash `1.7.7-m1.1`, `DFlash2` dla `Qwen4` & dodanie `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` + `granite-docling-v2-2b-mlx` — 36 modeli):**
   - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.7.7-m1.1`** i włączono **`RadixArk/Qwen4-35B-A3B-Dflash2`** w `oMLX 0.8.6rc1`: `Qwen4-35B-A3B-oQ8e-mtp` zaliczył **4/4 PASS** w **`401.4s`** (`2.83 tok/cykl`, `bugfix_fs` `25.5s`).
   - Dodano **`Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** (`34.0 GB` RAM, `1M`, `DFlash2`, **3/3 PASS** w `141.2s`, śr. **`105.8 tok/s`**, nowy rekord maszyny **`178.4 tok/s`**!) oraz **`granite-docling-v2-2b-mlx`** (`2.85 GB` RAM, `128k`, `49.9 tok/s`) do `opencode.json` i `opencode.json.remote` (z zachowaniem `"${OMLX_API_KEY}"` w repo).
