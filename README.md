@@ -141,6 +141,9 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
 
 ## Changelog
 
+### 2026-12-09 — Upgrade OpenCode CLI to `v2.5.0` (**38 Models**)
+- Audited `~/.config/opencode/` (`cli.json`, `package.json`) for `v2.5.0` `plugin.use` policy compatibility (`0` custom Git/URL plugins) and upgraded OpenCode CLI from `v2.4.6` → **`v2.5.0`** (`MCP connection pooling`, `Home search`); verified all **`38`** `omlx/*` models via `opencode models`.
+
 ### 2026-12-08 — OpenCode `v2.4.6`, Splash `1.7.8-m1` & Add `mlx-community/kev-9b-8bit` (**38 Models**)
 - Upgraded OpenCode CLI to **`v2.4.6`** and `/opt/homebrew/bin/splash-m1` to **`Splash 1.7.8-m1`**.
 - Downloaded and added **`kev-9b-8bit`** (`mlx-community/kev-9b-8bit`, calibrated `Qwen3.5-9B` decision/classifier model, 8-bit MLX, **`8.99 GB`** RAM, `256k` context, `4k` output, `temperature: 0.0`) to `opencode.json` and `opencode.json.remote` (smoke-tested on oMLX: `3.5s` load, `0.28s` TTFT, `222.9 tok/s` prompt eval).

@@ -35,6 +35,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **9 Grudnia 2026 (Upgrade OpenCode `v2.4.6` → `v2.5.0`):**
+  - Zaktualizowano OpenCode CLI przez `opencode upgrade --method curl` do **`v2.5.0`** (pooling połączeń MCP, Home search po tytułach sesji); wcześniej zweryfikowano `~/.config/opencode/` (`cli.json`, `package.json`) — brak niestandardowych pluginów Git/URL, pełna zgodność z zaostrzoną polityką `plugin.use`, wszystkie **`38`** modeli `omlx/*` widoczne w `opencode models`.
 - **8 Grudnia 2026 (OpenCode `v2.4.6`, Splash `1.7.8-m1` & dodanie `mlx-community/kev-9b-8bit` — 38 modeli):**
   - Zaktualizowano OpenCode CLI do **`v2.4.6`** oraz `/opt/homebrew/bin/splash-m1` do **`1.7.8-m1`**.
   - Pobrano i dodano model decyzyjny/klasyfikator **`kev-9b-8bit`** (`mlx-community/kev-9b-8bit`, `Qwen3.5-9B`, 8-bit MLX, **`8.99 GB`** RAM, `256k` kontekstu, `4k` wyjścia, `temperature: 0.0`) do `opencode.json`, `opencode.json.remote` (z prefiksem `[omlxremote]`) oraz `~/.config/opencode/opencode.json`; zweryfikowano smoke-testem na oMLX (ładowanie `3.5s`, TTFT `0.28s`, dokładna klasyfikacja `REFUND`).
