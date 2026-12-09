@@ -6,7 +6,7 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 
 ## 🏗️ Architektura i Decyzje
 - **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.7.8-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
-- **Obsługa modeli:** Pełny zestaw **38 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
+- **Obsługa modeli:** Pełny zestaw **41 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `57.2 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`153.9 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz `orcarouter` **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
     - `agents.plan` → `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit, `256k`, `60.3–100.3 tok/s`) z wbudowanym kontraktem `"system"` dla egzekutora `Qwen4` (zachowane natywne uprawnienia read-only + `~/.opencode/plan/*`).
@@ -21,7 +21,7 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
     - `Qwen3.8-27B-Uncensored-MLX-SPLASH` (`Qwen3.8-27B-Uncensored (SPLASH)`, VLM; **3/3 PASS**, **`80.5 tok/s`** śr. / **`118.0 tok/s`** szczyt) oraz `Qwen3.8-27B-Uncensored-MLX` (`Qwen3.8-27B-Uncensored (MLX DFlash2)`)
     - `[HDD] Qwen3.8-27B-FP16_huzar_v1-SPLASH` (`[HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)`, przeniesiony na archiwum HDD) oraz `Qwen3.8-27B-FP16_huzar_v1` (`Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)`)
   - **Archiwum na zewnętrznym dysku HDD (`[HDD]`):** `Qwen3.8-27B-FP16_huzar_v1-SPLASH`, `Qwen3.5-122B-A10B-MLX-9bit`, `Qwen3-Coder-Next-MLX-9bit`, `Qwen3-235B-A22B-MLX-4bit` (podlinkowane z `/Volumes/Seagate_Expansion_Drive/LLM`)
-  - **Pozostałe modele, Vision / OCR i Decision:** `MiniMax-M3-ConfigI-MLX` (VLM), `Step-3.5-Flash-4bit`, `Laguna-S-2.1-MLX-8bit`, `Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`, `UI-Venus-1.5-30B-A3B-qx86-hi-mlx`, `olmOCR-2-7B-1025-8bit`, `Unlimited-OCR-8bit`, `granite-docling-v2-2b-mlx` (IBM 8-bit MLX OCR, `2.85 GB`, `128k`, `49.9 tok/s`), `kev-9b-8bit` (Qwen3.5-9B Decision/Classifier, `8.99 GB`, `256k`, `temperature: 0.0`, TTFT `0.28s`)
+  - **Pozostałe modele, Vision / OCR, GUI i Decision:** `MiniMax-M3-ConfigI-MLX` (VLM), `Step-3.5-Flash-4bit`, `Laguna-S-2.1-MLX-8bit`, `Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`, `UI-Venus-1.5-30B-A3B-qx86-hi-mlx`, `offstage-macos-cua-v2-8b-mlx-8bit` (`9.26 GB`, `61.6 tok/s`, macOS GUI), `olmOCR-2-7B-1025-8bit`, `Unlimited-OCR-8bit`, `Unlimited-OCR-2-8bit` (`3.72 GB`, `170.1 tok/s`), `GLM-OCR-8bit` (`1.51 GB`, `221.1 tok/s`), `granite-docling-v2-2b-mlx` (`2.85 GB`, `49.9 tok/s`), `kev-9b-8bit` (`8.99 GB`, Decision/Classifier)
 - **Pojedynczy plik konfiguracyjny:** Użycie wyłącznie `opencode.json` (wykluczenie `opencode.jsonc`), aby zapobiec konfliktom i niepożądanemu blokowaniu providerów.
 
 ## 📁 Struktura Plików
@@ -35,6 +35,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **9 Grudnia 2026 (Dodanie OCR v2 `Unlimited-OCR-2-8bit` + `GLM-OCR-8bit` oraz macOS CUA v2 `offstage-macos-cua-v2-8b-mlx-8bit` — 41 modeli):**
+  - Pobrano i dodano 3 nowe modele VLM do `opencode.json`, `opencode.json.remote` (z prefiksem `[omlxremote]`) oraz `~/.config/opencode/opencode.json`: **`GLM-OCR-8bit`** (`1.51 GB` RAM, **`221.1 tok/s`**), **`Unlimited-OCR-2-8bit`** (`3.72 GB` RAM, **`170.1 tok/s`**, TTFT `0.25s`) oraz **`offstage-macos-cua-v2-8b-mlx-8bit`** (`9.26 GB` RAM, **`61.6 tok/s`**); zweryfikowano wszystkie **`41`** modeli w `opencode models`.
 - **9 Grudnia 2026 (Upgrade OpenCode `v2.4.6` → `v2.5.0`):**
   - Zaktualizowano OpenCode CLI przez `opencode upgrade --method curl` do **`v2.5.0`** (pooling połączeń MCP, Home search po tytułach sesji); wcześniej zweryfikowano `~/.config/opencode/` (`cli.json`, `package.json`) — brak niestandardowych pluginów Git/URL, pełna zgodność z zaostrzoną polityką `plugin.use`, wszystkie **`38`** modeli `omlx/*` widoczne w `opencode models`.
 - **8 Grudnia 2026 (OpenCode `v2.4.6`, Splash `1.7.8-m1` & dodanie `mlx-community/kev-9b-8bit` — 38 modeli):**

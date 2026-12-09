@@ -599,6 +599,54 @@
             "context": 262144,
             "output": 4096
           }
+        },
+        "Unlimited-OCR-2-8bit": {
+          "name": "[omlxremote] Unlimited-OCR-2-8bit (Baidu Unlimited-OCR v2 · 8-bit MLX · OCR)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "GLM-OCR-8bit": {
+          "name": "[omlxremote] GLM-OCR-8bit (ZAI GLM-OCR · 1.1B 8-bit MLX · Fast OCR)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "offstage-macos-cua-v2-8b-mlx-8bit": {
+          "name": "[omlxremote] offstage-macos-cua-v2-8b-mlx-8bit (Exla macOS CUA v2 · Qwen3-VL 8B · GUI)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
         }
       }
     }

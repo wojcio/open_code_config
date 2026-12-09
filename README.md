@@ -141,6 +141,12 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
 
 ## Changelog
 
+### 2026-12-09 — Add OCR v2 (`Unlimited-OCR-2-8bit`, `GLM-OCR-8bit`) & macOS CUA v2 (`offstage-macos-cua-v2-8b-mlx-8bit`) (**41 Models**)
+- Downloaded and added 3 natively supported VLM models to `opencode.json` and `opencode.json.remote` (smoke-tested live on `oMLX 0.8.6rc1`):
+  - **`GLM-OCR-8bit`** (`1.51 GB` RAM, `128k` context, `1.32s` load, **`221.1 tok/s`**, `"Text Recognition:"`).
+  - **`Unlimited-OCR-2-8bit`** (`3.72 GB` RAM, `128k` context, `0.25s` TTFT, **`170.1 tok/s`**, bounding-box `<PAGE><BLOCK>` output with `"Multi page parsing."`).
+  - **`offstage-macos-cua-v2-8b-mlx-8bit`** (`9.26 GB` RAM, `32k` context, `qwen3_vl`, **`61.6 tok/s`**, macOS GUI grounding).
+
 ### 2026-12-09 — Upgrade OpenCode CLI to `v2.5.0` (**38 Models**)
 - Audited `~/.config/opencode/` (`cli.json`, `package.json`) for `v2.5.0` `plugin.use` policy compatibility (`0` custom Git/URL plugins) and upgraded OpenCode CLI from `v2.4.6` → **`v2.5.0`** (`MCP connection pooling`, `Home search`); verified all **`38`** `omlx/*` models via `opencode models`.
 
