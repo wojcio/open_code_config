@@ -56,6 +56,22 @@
             "output": 32768
           }
         },
+        "Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp": {
+          "name": "Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp (Qwen 4 35B-A3B · Abliterated · 8-bit · 1M · DFlash2 · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
         "Qwen3.8-Flash-Next-oQ5e-mtp": {
           "name": "Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)",
           "modalities": {

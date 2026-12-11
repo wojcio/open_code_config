@@ -141,6 +141,11 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
 
 ## Changelog
 
+### 2026-12-12 — OpenCode `v2.5.1`, Splash `1.8.0-m1`, `incoai/Qwen4-35B-A3B-DFlash2` & Add `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (**42 Models**)
+- Upgraded OpenCode CLI to **`v2.5.1`** and `/opt/homebrew/bin/splash-m1` to **`Splash 1.8.0-m1`**.
+- Switched Qwen 4 `dflash_draft_model` to long-context **`incoai/Qwen4-35B-A3B-DFlash2`** (`754 MB`; `Qwen4-35B-A3B-oQ8e-mtp` smoke test: **`156.5 tok/s`**).
+- Added **`Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp`** (`mlx-community`, 8-bit abliterated VLM, `1M` context, `58.59 GB` RAM, `0.23s` TTFT, **`147.2 tok/s`**) to `opencode.json` and `opencode.json.remote`.
+
 ### 2026-12-09 — Add OCR v2 (`Unlimited-OCR-2-8bit`, `GLM-OCR-8bit`) & macOS CUA v2 (`offstage-macos-cua-v2-8b-mlx-8bit`) (**41 Models**)
 - Downloaded and added 3 natively supported VLM models to `opencode.json` and `opencode.json.remote` (smoke-tested live on `oMLX 0.8.6rc1`):
   - **`GLM-OCR-8bit`** (`1.51 GB` RAM, `128k` context, `1.32s` load, **`221.1 tok/s`**, `"Text Recognition:"`).
