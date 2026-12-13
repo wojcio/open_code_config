@@ -665,6 +665,79 @@
           }
         }
       }
+    },
+    "splash_loop": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Splash Looped-Qwen4 (:8001)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8001/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "mlx-community/Qwen4-35B-A3B-oQ8e-mtp": {
+          "name": "Looped Qwen4-35B-A3B-oQ8e-mtp (T=3 · 72L · 8-bit · 1M · DFlash2 · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp": {
+          "name": "Looped Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp (T=3 · 72L · 8-bit · 1M · DFlash2 · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp": {
+          "name": "Looped Qwen4-35B-A3B-Uncensored-oQ4e-mtp (T=3 · 72L · 4-bit · 1M · DFlash2 · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "orcarouter/Qwen4-35B-A3B-abliterated-MLX": {
+          "name": "Looped Qwen4-35B-A3B-abliterated-MLX-43GB (T=3 · 72L · 5/6/8-bit · 1M · DFlash2)",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        }
+      }
     }
   },
   "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp",

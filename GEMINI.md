@@ -6,6 +6,7 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 
 ## 🏗️ Architektura i Decyzje
 - **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Dedykowany provider Looped-Qwen4 (`T=3` / 72L):** `splash_loop` pod adresem `http://127.0.0.1:8001/v1` (oraz `splashloopremote` pod `http://100.123.37.101:8001/v1`) — 4 warianty `Qwen4-35B-A3B` z adapterem `sliderforthewin/Looped-Qwen4-35B-A3B` (`default_t3`) + `incoai` DFlash2 uruchamiane przez `run-looped-qwen4.sh` lub GUI `SplashControl` (`/Applications/Splash.app`) na osobnym porcie `8001`.
 - **Obsługa modeli:** Pełny zestaw **42 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `incoai/Qwen4-35B-A3B-DFlash2`, `RadixArk/Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `incoai` `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `58.8 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`156.5 tok/s`**), `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (`58.6 GB` RAM, 8-bit Abliterated VLM, TTFT `0.23s`, **`147.2 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz `orcarouter` **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
@@ -35,6 +36,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **13 Grudnia 2026 (Provider `splash_loop` na porcie `8001` — wszystkie 4 warianty `Looped-Qwen4` `T=3`):**
+  - Dodano osobnego providera **`splash_loop`** (`http://127.0.0.1:8001/v1` w `opencode.json` i `~/.config/opencode/opencode.json`) oraz **`splashloopremote`** (`http://100.123.37.101:8001/v1` w `opencode.json.remote`) z 4 modelami `Qwen4-35B-A3B` (`official` `oQ8e`, `Huihui` `oQ8e`, `dsif2012` `Uncensored-oQ4e`, `orcarouter` `43GB`, wszystkie `1M` kontekstu) pod silnik `Splash 1.8.0-m1.1` + `--loop-adapter default_t3` (`72` efektywne warstwy, `run-looped-qwen4.sh` / `SplashControl` GUI na porcie `8001`). Zweryfikowano `opencode models`: **`4`** modele `splash_loop/*` + **`42`** modele `omlx/*` (`0` ostrzeżeń).
 - **13 Grudnia 2026 (Splash `1.8.0-m1.1`):**
   - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.8.0-m1.1`** (szybszy prefill Qwen4 na M1/M2 `-4%` do `-8%` TTFT, optymalizacje `nvfp4`/`Q8_0`, LoRA dla Inkling-2-Mini) i oczyszczono 16 starszych buildów (`SPLASH_M1_KEEP=2`).
 - **12 Grudnia 2026 (OpenCode `v2.5.1`, Splash `1.8.0-m1`, drafter `incoai/Qwen4-35B-A3B-DFlash2` & dodanie `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` — 42 modele):**
