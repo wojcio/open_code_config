@@ -70,7 +70,7 @@ Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **42 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1.1`, 186 GB RAM ceiling), plus **4 dedicated `splash_loop/*` entries** on port **`8001`** (`http://127.0.0.1:8001/v1`) for running any local `Qwen4-35B-A3B` variant with the `Looped-Qwen4` `T=3` adapter (`72` effective layers, `run-looped-qwen4.sh` or `SplashControl` GUI).
+The `models` list mirrors the **42 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1.1`, 186 GB RAM ceiling), plus a single universal **`splash_loop/default`** (`Qwen 4 Looped`, `1M`) entry on port **`8001`** (`http://127.0.0.1:8001/v1`) that always routes to whichever `Qwen4-35B-A3B` variant is currently active in `SplashControl` GUI or `run-looped-qwen4.sh`.
 
 ### Flash & Speed (VLM + FP16 Activation Recast + DFlash2 / Lightning MTP)
 - `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.2 GB` RAM**, `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** in **`401.4s`**, `2.83 tok/cykl`, **`99.0–103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
