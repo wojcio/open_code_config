@@ -141,6 +141,9 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
 
 ## Changelog
 
+### 2026-12-13 — Splash `1.8.0-m1.1` Upgrade
+- Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.8.0-m1.1`** (`-4%` to `-8%` long-prompt TTFT on Qwen4, M1/M2 `nvfp4`/`Q8_0` optimizations, Inkling-2-Mini LoRA support) and pruned 16 older Splash builds (`SPLASH_M1_KEEP=2`).
+
 ### 2026-12-12 — OpenCode `v2.5.1`, Splash `1.8.0-m1`, `incoai/Qwen4-35B-A3B-DFlash2` & Add `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (**42 Models**)
 - Upgraded OpenCode CLI to **`v2.5.1`** and `/opt/homebrew/bin/splash-m1` to **`Splash 1.8.0-m1`**.
 - Switched Qwen 4 `dflash_draft_model` to long-context **`incoai/Qwen4-35B-A3B-DFlash2`** (`754 MB`; `Qwen4-35B-A3B-oQ8e-mtp` smoke test: **`156.5 tok/s`**).

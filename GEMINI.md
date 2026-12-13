@@ -5,7 +5,7 @@ Globalne repozytorium konfiguracji dla narzędzia OpenCode CLI (`~/.config/openc
 Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera inferencyjnego oMLX na Apple Silicon (Mac Studio M2 Ultra 192GB).
 
 ## 🏗️ Architektura i Decyzje
-- **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Główny provider:** `oMLX` (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
 - **Obsługa modeli:** Pełny zestaw **42 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `incoai/Qwen4-35B-A3B-DFlash2`, `RadixArk/Qwen4-35B-A3B-Dflash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `incoai` `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `58.8 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`156.5 tok/s`**), `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (`58.6 GB` RAM, 8-bit Abliterated VLM, TTFT `0.23s`, **`147.2 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz `orcarouter` **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
@@ -35,6 +35,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **13 Grudnia 2026 (Splash `1.8.0-m1.1`):**
+  - Zaktualizowano `/opt/homebrew/bin/splash-m1` do **`1.8.0-m1.1`** (szybszy prefill Qwen4 na M1/M2 `-4%` do `-8%` TTFT, optymalizacje `nvfp4`/`Q8_0`, LoRA dla Inkling-2-Mini) i oczyszczono 16 starszych buildów (`SPLASH_M1_KEEP=2`).
 - **12 Grudnia 2026 (OpenCode `v2.5.1`, Splash `1.8.0-m1`, drafter `incoai/Qwen4-35B-A3B-DFlash2` & dodanie `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` — 42 modele):**
   - Zaktualizowano OpenCode CLI do **`v2.5.1`** oraz `/opt/homebrew/bin/splash-m1` do **`1.8.0-m1`**.
   - Przełączono drafter DFlash2 dla całej rodziny Qwen 4 na długokontekstowy **`incoai/Qwen4-35B-A3B-DFlash2`** (`754 MB`, smoke-test na `Qwen4-oQ8e`: **`156.5 tok/s`**) oraz dodano pełny 8-bitowy abliterated VLM **`Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp`** (`58.59 GB` RAM, `1M` kontekstu, TTFT `0.23s`, **`147.2 tok/s`**) do `opencode.json`, `opencode.json.remote` i `~/.config/opencode/opencode.json` (**`42`** modele `omlx/*`).
