@@ -36,6 +36,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **17 Grudnia 2026 (Archiwizacja 15 modeli `~1.15 TB` na Seagate HDD — etykiety `[HDD]`):**
+  - Zaktualizowano nazwy wyświetlania w `opencode.json`, `opencode.json.remote` (`[omlxremote] [HDD] ...`) oraz `~/.config/opencode/opencode.json` o znacznik `[HDD]` dla 15 modeli przeniesionych na `/Volumes/Seagate_Expansion_Drive/LLM` (`DeepSeek-V4-Flash-0731-MXFP4-MLX`, `ERNIE-5.5-Flash-Preview`, `Qwen3.8-Flash-Next-MTPLX-Optimized-Speed`, `Inkling-Small-mxfp4`, `Hy4-flash-oQ4h-mtp`, `Laguna-S-2.1-MLX-8bit`, `Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`, `flint-oQ8e`, `flint-v1.1-MLX-8bit`, `Qwen3.8-27B-Coder390-...`, `gemma-4-31B-it-oQ6e-mtp`, `Nanbeige4.3-33B-MLX-6bit`, `olmOCR-2-7B-1025-8bit`, `Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed`, `Unlimited-OCR-8bit`); `GLM-5.3-Flash-oQ4e-mtp` pozostawiony fizycznie na SSD.
 - **17 Grudnia 2026 (Dodanie `ukisai/Swift-Qwen4-35B-A3B-MLX-8bit` — `43` modele `omlx/*` + `1` `splash_loop/default`, Splash `1.8.2-m1`):**
   - Dodano `Swift-Qwen4-35B-A3B-MLX-8bit` (`57.60 GB` RAM, `1M`, VLM, `incoai` DFlash2) do `opencode.json`, `opencode.json.remote` (z prefixem `[omlxremote] `) i `~/.config/opencode/opencode.json`. W live A/B na `oMLX 0.8.6rc2` vs bazowy `Qwen4-35B-A3B-oQ8e-mtp`: **`-56.6%` tokenów `<think>`** i **`1.85×` szybszy** czas odpowiedzi na zadaniu algorytmicznym (`7.34s` vs `13.59s`), oraz **`185.0 tok/s`** na JSON-ie faktury (`1.45s`).
   - Zaktualizowano Splash M1 do **`1.8.2-m1`** (`+23–37%` dla ekspertów AF5/AF6/AF8 na M2 Ultra) i `SplashControl` do **`v1.33.0`**.

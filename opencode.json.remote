@@ -105,7 +105,7 @@
           }
         },
         "Qwen3.8-Flash-Next-MTPLX-Optimized-Speed": {
-          "name": "[omlxremote] Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)",
+          "name": "[omlxremote] [HDD] Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -137,7 +137,7 @@
           }
         },
         "Hy4-flash-oQ4h-mtp": {
-          "name": "[omlxremote] Hy4-flash-oQ4h-mtp (Tencent Hy4-flash · oQ4h · Lightning MTP · VLM)",
+          "name": "[omlxremote] [HDD] Hy4-flash-oQ4h-mtp (Tencent Hy4-flash · oQ4h · Lightning MTP · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -153,7 +153,7 @@
           }
         },
         "ERNIE-5.5-Flash-Preview": {
-          "name": "[omlxremote] ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)",
+          "name": "[omlxremote] [HDD] ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)",
           "modalities": {
             "input": [
               "text"
@@ -200,7 +200,7 @@
           }
         },
         "Inkling-Small-mxfp4": {
-          "name": "[omlxremote] Inkling-Small-mxfp4 (Inkling 1 Small · MXFP4 · VLM)",
+          "name": "[omlxremote] [HDD] Inkling-Small-mxfp4 (Inkling 1 Small · MXFP4 · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -232,7 +232,7 @@
           }
         },
         "gemma-4-31B-it-oQ6e-mtp": {
-          "name": "[omlxremote] gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)",
+          "name": "[omlxremote] [HDD] gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -264,7 +264,7 @@
           }
         },
         "Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed": {
-          "name": "[omlxremote] Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)",
+          "name": "[omlxremote] [HDD] Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)",
           "modalities": {
             "input": [
               "text",
@@ -280,7 +280,7 @@
           }
         },
         "Nanbeige4.3-33B-MLX-6bit": {
-          "name": "[omlxremote] Nanbeige4.3-33B-MLX-6bit (Dense 33B · 512k Context)",
+          "name": "[omlxremote] [HDD] Nanbeige4.3-33B-MLX-6bit (Dense 33B · 512k Context)",
           "modalities": {
             "input": [
               "text"
@@ -400,7 +400,7 @@
           }
         },
         "DeepSeek-V4-Flash-0731-MXFP4-MLX": {
-          "name": "[omlxremote] DeepSeek-V4-Flash-0731-MXFP4-MLX",
+          "name": "[omlxremote] [HDD] DeepSeek-V4-Flash-0731-MXFP4-MLX",
           "modalities": {
             "input": [
               "text"
@@ -415,7 +415,7 @@
           }
         },
         "Laguna-S-2.1-MLX-8bit": {
-          "name": "[omlxremote] Laguna-S-2.1-MLX-8bit",
+          "name": "[omlxremote] [HDD] Laguna-S-2.1-MLX-8bit",
           "modalities": {
             "input": [
               "text"
@@ -446,7 +446,7 @@
           }
         },
         "Ornith-1.5-35B-A3B-Abliterated-MLX-BF16": {
-          "name": "[omlxremote] Ornith-1.5-35B-A3B-Abliterated-MLX-BF16",
+          "name": "[omlxremote] [HDD] Ornith-1.5-35B-A3B-Abliterated-MLX-BF16",
           "modalities": {
             "input": [
               "text"
@@ -508,7 +508,7 @@
           }
         },
         "Unlimited-OCR-8bit": {
-          "name": "[omlxremote] Unlimited-OCR-8bit",
+          "name": "[omlxremote] [HDD] Unlimited-OCR-8bit",
           "modalities": {
             "input": [
               "text",
@@ -524,7 +524,7 @@
           }
         },
         "olmOCR-2-7B-1025-8bit": {
-          "name": "[omlxremote] olmOCR-2-7B-1025-8bit",
+          "name": "[omlxremote] [HDD] olmOCR-2-7B-1025-8bit",
           "modalities": {
             "input": [
               "text",
@@ -556,7 +556,7 @@
           }
         },
         "Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
-          "name": "[omlxremote] Qwen3.8-27B-Coder390 (VLM · MTP)",
+          "name": "[omlxremote] [HDD] Qwen3.8-27B-Coder390 (VLM · MTP)",
           "modalities": {
             "input": [
               "text",
@@ -572,7 +572,7 @@
           }
         },
         "flint-v1.1-MLX-8bit": {
-          "name": "[omlxremote] flint-v1.1-MLX-8bit (Recursive Flint v1.1 · 8-bit · 40B MoE)",
+          "name": "[omlxremote] [HDD] flint-v1.1-MLX-8bit (Recursive Flint v1.1 · 8-bit · 40B MoE)",
           "modalities": {
             "input": [
               "text"
@@ -587,7 +587,7 @@
           }
         },
         "flint-oQ8e": {
-          "name": "[omlxremote] flint-oQ8e",
+          "name": "[omlxremote] [HDD] flint-oQ8e",
           "modalities": {
             "input": [
               "text"
