@@ -104,22 +104,6 @@
             "output": 32768
           }
         },
-        "Qwen3.8-Flash-Next-MTPLX-Optimized-Speed": {
-          "name": "[omlxremote] [HDD] Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
         "GLM-5.3-Flash-oQ4e-mtp": {
           "name": "[omlxremote] GLM-5.3-Flash-oQ4e-mtp (GLM 5.3 Flash 320B · 4-bit · Lightning MTP · VLM)",
           "modalities": {
@@ -231,119 +215,12 @@
             "output": 32768
           }
         },
-        "gemma-4-31B-it-oQ6e-mtp": {
-          "name": "[omlxremote] [HDD] gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
         "Ternary-Bonsai-2.5-27B-mlx-2bit": {
           "name": "[omlxremote] Ternary-Bonsai-2.5-27B-mlx-2bit (2-bit Hadamard · 8.3 GB · VLM)",
           "modalities": {
             "input": [
               "text",
               "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed": {
-          "name": "[omlxremote] [HDD] Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "Nanbeige4.3-33B-MLX-6bit": {
-          "name": "[omlxremote] [HDD] Nanbeige4.3-33B-MLX-6bit (Dense 33B · 512k Context)",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 524288,
-            "output": 32768
-          }
-        },
-        "Qwen3-Coder-Next-MLX-9bit": {
-          "name": "[omlxremote] [HDD] Qwen3-Coder-Next-MLX-9bit",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "DeepSeek-V4-Flash-0731-AWQ": {
-          "name": "[omlxremote] [HDD] DeepSeek-V4-Flash-0731-AWQ",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "Qwen3-235B-A22B-MLX-4bit": {
-          "name": "[omlxremote] [HDD] Qwen3-235B-A22B-MLX-4bit",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 40960,
-            "output": 32768
-          }
-        },
-        "Qwen3.5-122B-A10B-MLX-9bit": {
-          "name": "[omlxremote] [HDD] Qwen3.5-122B-A10B-MLX-9bit",
-          "modalities": {
-            "input": [
-              "text"
             ],
             "output": [
               "text"
@@ -371,21 +248,6 @@
         },
         "Qwen3.8-27B-FP16_huzar_v1": {
           "name": "[omlxremote] [HDD] Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "Step-3.5-Flash-4bit": {
-          "name": "[omlxremote] [HDD] Step-3.5-Flash-4bit",
           "modalities": {
             "input": [
               "text"
@@ -445,21 +307,6 @@
             "output": 32768
           }
         },
-        "Ornith-1.5-35B-A3B-Abliterated-MLX-BF16": {
-          "name": "[omlxremote] [HDD] Ornith-1.5-35B-A3B-Abliterated-MLX-BF16",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
         "Qwen3.8-27B-FP16_huzar_v1-SPLASH": {
           "name": "[omlxremote] [HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)",
           "modalities": {
@@ -507,38 +354,6 @@
             "output": 32768
           }
         },
-        "Unlimited-OCR-8bit": {
-          "name": "[omlxremote] [HDD] Unlimited-OCR-8bit",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 32768,
-            "output": 8192
-          }
-        },
-        "olmOCR-2-7B-1025-8bit": {
-          "name": "[omlxremote] [HDD] olmOCR-2-7B-1025-8bit",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 128000,
-            "output": 16384
-          }
-        },
         "granite-docling-v2-2b-mlx": {
           "name": "[omlxremote] granite-docling-v2-2b-mlx (IBM Granite Docling v2 · 8-bit MLX · OCR)",
           "modalities": {
@@ -555,39 +370,8 @@
             "output": 8192
           }
         },
-        "Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
-          "name": "[omlxremote] [HDD] Qwen3.8-27B-Coder390 (VLM · MTP)",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
         "flint-v1.1-MLX-8bit": {
           "name": "[omlxremote] [HDD] flint-v1.1-MLX-8bit (Recursive Flint v1.1 · 8-bit · 40B MoE)",
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-        "flint-oQ8e": {
-          "name": "[omlxremote] [HDD] flint-oQ8e",
           "modalities": {
             "input": [
               "text"
