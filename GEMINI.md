@@ -5,9 +5,9 @@ Globalne repozytorium konfiguracji dla narzędzia OpenCode CLI (`~/.config/openc
 Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera inferencyjnego oMLX na Apple Silicon (Mac Studio M2 Ultra 192GB).
 
 ## 🏗️ Architektura i Decyzje
-- **Główny provider:** `oMLX` (`oMLX 0.8.6rc2` + `Splash 1.8.2-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Główny provider:** `oMLX` (`oMLX 0.8.7` + `Splash 1.8.2-m1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
 - **Dedykowany provider Looped-Qwen4 (`T=3` / 72L):** `splash_loop` pod adresem `http://127.0.0.1:8001/v1` (oraz `splashloopremote` pod `http://100.123.37.101:8001/v1`, udostępniane wyłącznie w Tailscale przez `tailscale serve` bez ekspozycji LAN) z jednym uniwersalnym wpisem **`default`** („Qwen 4 Looped”, `1M`, VLM) — ponieważ `Splash` utrzymuje naraz 1 aktywny model, `default` zawsze trafia w aktualnie uruchomiony wariant w `SplashControl` GUI lub `run-looped-qwen4.sh` (`--served-model-name default`).
-- **Obsługa modeli:** Pełny zestaw **29 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `incoai/Qwen4-35B-A3B-DFlash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
+- **Obsługa modeli:** Pełny zestaw **30 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `incoai/Qwen4-35B-A3B-DFlash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `incoai` `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `58.8 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`156.5 tok/s`**), `Swift-Qwen4-35B-A3B-MLX-8bit` (`57.6 GB` RAM, UkisAI post-training `-56.6%` `<think>`, `1.85×` szybszy w kodowaniu, **`185.0 tok/s`** na JSON), `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (`58.6 GB` RAM, 8-bit Abliterated VLM, TTFT `0.23s`, **`147.2 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz `orcarouter` **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`)
   - **🧠 100% Lokalny Workflow `plan` → `build` (klawisz `Tab`, OpenCode v2.4.5 `"agents"`):**
     - `agents.plan` → `Qwen3.8-Flash-Next-oQ6e-mtp` (`141.1 GB`, 6-bit, `256k`, `60.3–100.3 tok/s`) z wbudowanym kontraktem `"system"` dla egzekutora `Qwen4` (zachowane natywne uprawnienia read-only + `~/.opencode/plan/*`).
@@ -36,6 +36,9 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **19 Grudnia 2026 (OpenCode `v2.6.4`, `oMLX 0.8.7` oraz dodanie `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` — `30` modeli `omlx/*` + `1` `splash_loop/default`):**
+  - Zaktualizowano OpenCode CLI do **`v2.6.4`** oraz oMLX do stabilnego **`v0.8.7`** (build `4352`).
+  - Dodano Mistral 5 Nano **`NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`** (`54.71 GB` RAM, MXFP4, `1M`, VLM, Lightning MTP `72.2%` / `2.59 tok/cykl`, **`66.8–70.8 tok/s`**) do `opencode.json`, `opencode.json.remote` (`[omlxremote] `) oraz `~/.config/opencode/opencode.json`.
 - **17 Grudnia 2026 (Odchudzenie portfela `43 → 29` modeli `omlx/*` + `1` `splash_loop/default`, czyszczenie Seagate HDD `+1.15 TB`):**
   - Usunięto z `opencode.json`, `opencode.json.remote` oraz `~/.config/opencode/opencode.json` **14 wycofanych modeli** usuniętych z Seagate HDD (stare generacje Qwen 3/3.5, Step 3.5, DeepSeek AWQ, duplikat Flash-Next MTPLX, starsze OCR v1, Bonsai 2.0, flint v1.0, Ornith, Nanbeige, Gemma-31B, Qwen3.8-Coder390).
 - **17 Grudnia 2026 (Archiwizacja 15 modeli `~1.15 TB` na Seagate HDD — etykiety `[HDD]`):**

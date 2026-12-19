@@ -25,6 +25,22 @@
             "output": 32768
           }
         },
+        "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp": {
+          "name": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (Mistral 5 Nano · 95B-A7B · MXFP4 · 1M · MTP · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
         "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": {
           "name": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)",
           "modalities": {
