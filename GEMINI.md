@@ -36,6 +36,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **21 Grudnia 2026 (Upgrade `SplashControl v1.34.0` — fix issue `#97`):**
+  - Zaktualizowano `/Applications/Splash.app` do **`v1.34.0`** (fix dekodowania `streamed_table.file_cache.cached` jako `Bool`, zamknięte `vlewin/splash-control#97`); zweryfikowano `ready=up` oraz aktywną telemetrię na porcie `8001` (`127.0.0.1` + Tailscale).
 - **21 Grudnia 2026 (OpenCode `v2.6.6`, Splash `1.8.2-m1.1` oraz dodanie `Muse-Glimmer-1.5-30B-oQ6e` — `31` modeli `omlx/*` + `1` `splash_loop/default`):**
   - Zaktualizowano OpenCode CLI do **`v2.6.6`** oraz Splash M1 do **`1.8.2-m1.1`** (`+6–14%` szybszy prefill, fix `#177`).
   - Dodano Meta Dense 30B/1M **`Muse-Glimmer-1.5-30B-oQ6e`** (`25.43 GB` RAM, 6-bit iMatrix, VLM, `1M`, `22.1–23.0 tok/s` bez draftera) do `opencode.json`, `opencode.json.remote` (`[omlxremote] `) oraz `~/.config/opencode/opencode.json`.
