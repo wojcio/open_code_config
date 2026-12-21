@@ -41,6 +41,22 @@
             "output": 32768
           }
         },
+        "Muse-Glimmer-1.5-30B-oQ6e": {
+          "name": "[omlxremote] Muse-Glimmer-1.5-30B-oQ6e (Meta Muse Glimmer 1.5 · 30B · 6-bit oQ6e · 1M · VLM)",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
         "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": {
           "name": "[omlxremote] Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)",
           "modalities": {
