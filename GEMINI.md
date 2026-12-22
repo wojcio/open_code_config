@@ -5,7 +5,7 @@ Globalne repozytorium konfiguracji dla narzędzia OpenCode CLI (`~/.config/openc
 Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera inferencyjnego oMLX na Apple Silicon (Mac Studio M2 Ultra 192GB).
 
 ## 🏗️ Architektura i Decyzje
-- **Główny provider:** `oMLX` (`oMLX 0.8.7` + `Splash 1.8.2-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
+- **Główny provider:** `oMLX` (`oMLX 0.8.8` + `Splash 1.8.2-m1.1`, sufit pamięci 186 GB) pod adresem `http://127.0.0.1:8000/v1` (oraz `omlxremote` pod `http://100.123.37.101:8000/v1`) za pośrednictwem biblioteki `@ai-sdk/openai-compatible`.
 - **Dedykowany provider Looped-Qwen4 (`T=3` / 72L):** `splash_loop` pod adresem `http://127.0.0.1:8001/v1` (oraz `splashloopremote` pod `http://100.123.37.101:8001/v1`, udostępniane wyłącznie w Tailscale przez `tailscale serve` bez ekspozycji LAN) z jednym uniwersalnym wpisem **`default`** („Qwen 4 Looped”, `1M`, VLM) — ponieważ `Splash` utrzymuje naraz 1 aktywny model, `default` zawsze trafia w aktualnie uruchomiony wariant w `SplashControl` GUI lub `run-looped-qwen4.sh` (`--served-model-name default`).
 - **Obsługa modeli:** Pełny zestaw **31 skonfigurowanych modeli** (1:1 z `model_settings.json` w oMLX; pomocnicze draftery `incoai/Qwen4-35B-A3B-DFlash2`, `Qwen3.8-27B-DFlash2` i `Inkling-2-Mini-DFlash2` wykluczone z listy czatowej):
   - **🏆 Rodzina liderów Qwen 4 35B-A3B (`1 048 576 / 1M` kontekstu + `incoai` `DFlash2`):** `Qwen4-35B-A3B-oQ8e-mtp` (domyślny & `build`, `58.8 GB` RAM, **4/4 PASS** w `401.4s`, szczyt **`156.5 tok/s`**), `Swift-Qwen4-35B-A3B-MLX-8bit` (`57.6 GB` RAM, UkisAI post-training `-56.6%` `<think>`, `1.85×` szybszy w kodowaniu, **`185.0 tok/s`** na JSON), `Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (`58.6 GB` RAM, 8-bit Abliterated VLM, TTFT `0.23s`, **`147.2 tok/s`**), `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`34.0 GB` RAM, VLM, **3/3 PASS** w `141.2s`, śr. **`105.8`** / rekord **`178.4 tok/s`**), oraz `orcarouter` **`Qwen4-35B-A3B-abliterated-MLX-43GB`** (`41.7 GB`, mixed 5/6/8-bit, **3/3 PASS** w **`140.1s`** / tylko `11` tur, `81.9–105.6 tok/s`)
@@ -36,6 +36,8 @@ Zarządza definicjami providerów modeli AI, w szczególności lokalnego serwera
 | `GEMINI.md` | Kontekst projektu, architektura i stan dla Antigravity |
 
 ## 🔄 Ostatnie Zmiany i Stan Projektu
+- **22 Grudnia 2026 (`oMLX 0.8.8` + `SplashControl v1.35.0`, `NemoChonk-Nano` przyspieszony do `96.1 tok/s`):**
+  - Zaktualizowano `SplashControl` do **`v1.35.0`** (`ready=up` OK) i odnotowano `oMLX 0.8.8` (build `4426`): nowe kernele M1–M4 podniosły `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` z `70.8` do **`96.1 tok/s`** (`+35.7%`, `18.94s` na `algo` i `2.68s` / `84.0 tok/s` na JSON).
 - **21 Grudnia 2026 (Upgrade `SplashControl v1.34.0` — fix issue `#97`):**
   - Zaktualizowano `/Applications/Splash.app` do **`v1.34.0`** (fix dekodowania `streamed_table.file_cache.cached` jako `Bool`, zamknięte `vlewin/splash-control#97`); zweryfikowano `ready=up` oraz aktywną telemetrię na porcie `8001` (`127.0.0.1` + Tailscale).
 - **21 Grudnia 2026 (OpenCode `v2.6.6`, Splash `1.8.2-m1.1` oraz dodanie `Muse-Glimmer-1.5-30B-oQ6e` — `31` modeli `omlx/*` + `1` `splash_loop/default`):**

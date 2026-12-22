@@ -26,7 +26,7 @@ Provider conventions:
 | Variant             | Provider ID    | Endpoint                    |
 | ------------------- | -------------- | --------------------------- |
 | `opencode.json`     | `omlx`         | `http://127.0.0.1:8000/v1`  |
-| `opencode.json`     | `splash_loop`  | `http://127.0.0.1:8001/v1` *(Looped-Qwen4 `T=3`, Splash 1.8.2-m1.1 / SplashControl v1.34.0)* |
+| `opencode.json`     | `splash_loop`  | `http://127.0.0.1:8001/v1` *(Looped-Qwen4 `T=3`, Splash 1.8.2-m1.1 / SplashControl v1.35.0)* |
 | `opencode.json.remote` | `omlxremote` | `http://100.123.37.101:8000/v1` |
 | `opencode.json.remote` | `splashloopremote` | `http://100.123.37.101:8001/v1` |
 
