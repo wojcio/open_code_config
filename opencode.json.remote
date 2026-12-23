@@ -58,7 +58,7 @@
           }
         },
         "Muse-Glimmer-1.5-30B-oQ6e": {
-          "name": "[omlxremote] Muse-Glimmer-1.5-30B-oQ6e (Meta Muse Glimmer 1.5 · 30B · 6-bit oQ6e · 1M · VLM)",
+          "name": "[omlxremote] Muse-Glimmer-1.5-30B-oQ6e (Meta Dense 30B · 6-bit iMatrix · 1M · DFlash2 · VLM)",
           "modalities": {
             "input": [
               "text",
