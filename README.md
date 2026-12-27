@@ -26,7 +26,7 @@ Provider conventions:
 | Variant             | Provider ID    | Endpoint                    |
 | ------------------- | -------------- | --------------------------- |
 | `opencode.json`     | `omlx`         | `http://127.0.0.1:8000/v1`  |
-| `opencode.json`     | `splash_loop`  | `http://127.0.0.1:8001/v1` *(Looped-Qwen4 `T=3`, Splash 1.8.2-m1.1 / SplashControl v1.35.0)* |
+| `opencode.json`     | `splash_loop`  | `http://127.0.0.1:8001/v1` *(Looped-Qwen4 `T=3`, Splash `1.9.2-m1` / SplashControl `v1.41.0` + LoRA `qwen4-hermes`)* |
 | `opencode.json.remote` | `omlxremote` | `http://100.123.37.101:8000/v1` |
 | `opencode.json.remote` | `splashloopremote` | `http://100.123.37.101:8001/v1` |
 
@@ -70,61 +70,54 @@ Both `opencode.json` (`omlx/*`) and `opencode.json.remote` (`omlxremote/*`) use 
 The local variant (`opencode.json`) connects to the local OpenAI-compatible
 endpoint at `http://127.0.0.1:8000/v1`; the remote variant (`opencode.json.remote`)
 uses the same port over the VPN address `http://100.123.37.101:8000/v1`.
-The `models` list mirrors the **42 chat/vision models** configured on the oMLX server (`oMLX 0.8.6rc1` + `Splash 1.8.0-m1.1`, 186 GB RAM ceiling), plus a single universal **`splash_loop/default`** (`Qwen 4 Looped`, `1M`) entry on port **`8001`** (`http://127.0.0.1:8001/v1`) that always routes to whichever `Qwen4-35B-A3B` variant is currently active in `SplashControl` GUI or `run-looped-qwen4.sh`.
+The `models` list mirrors the **32 active chat/vision models** configured on the oMLX server (`oMLX 0.8.9` + `Splash M1 1.9.2-m1`, 186 GB RAM ceiling, OpenCode CLI `v2.6.7`), plus a single universal **`splash_loop/default`** (`Qwen 4 Looped`, `1M`) entry on port **`8001`** (`http://127.0.0.1:8001/v1`) that always routes to whichever `Qwen4-35B-A3B` variant is currently active in `SplashControl v1.41.0` or `run-looped-qwen4.sh`.
 
-### Flash & Speed (VLM + FP16 Activation Recast + DFlash2 / Lightning MTP)
-- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (displayed at the very top as `"Qwen4-35B-A3B-oQ8e-mtp (Qwen 4 35B-A3B · 8-bit · 1M · MTP · VLM)"`, **default & `build` agent**, **`1M` (`1 048 576`) context**, **`57.2 GB` RAM**, `RadixArk/Qwen4-35B-A3B-Dflash2`, **4/4 PASS** in **`401.4s`**, `2.83 tok/cykl`, **`99.0–103.4 tok/s`** avg / **`153.9 tok/s`** peak, vision enabled)
-- `omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (displayed as `"Qwen4-35B-A3B-Uncensored-oQ4e-mtp (Qwen 4 35B-A3B · Uncensored · 4-bit · 1M · DFlash2 · VLM)"`, **`1M` context**, **`34.0 GB` RAM**, `DFlash2`, **3/3 PASS** in `141.2s`, **`105.8 tok/s`** avg / **record peak `178.4 tok/s`**, vision enabled)
-- `omlx/Qwen4-35B-A3B-abliterated-MLX-43GB` (OrcaRouter mixed **5/6/8-bit**, **`1M` context**, **`41.7 GB` RAM**, `DFlash2`, text-only, **3/3 PASS** in **`140.1s`** / only `11` turns, `81.9` avg / `105.6 tok/s` peak)
-- `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (displayed at the top as `"Qwen3.8-Flash-Next-oQ5e-mtp (Qwen 3.8 Flash · Lightning MTP · VLM)"`, **67.5–73.0 tok/s**, vision enabled)
-- `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (displayed as `"Qwen3.8-Flash-Next-oQ6e-mtp (Qwen 3.8 Flash · 6-bit · Lightning MTP · VLM)"`, **`plan` agent**, **60.3–100.3 tok/s**, vision enabled)
-- `omlx/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` (displayed as `"Qwen3.8-Flash-Next-MTPLX-Optimized-Speed (Qwen 3.8 Flash · N-gram · VLM)"`, **~73.5 tok/s**, vision enabled)
-- `omlx/gemma-4-12B-it-oQ8e-mtp` (displayed as `"gemma-4-12B-it-oQ8e-mtp (Gemma 4 12B · 8-bit · Lightning MTP · VLM/Audio)"`, **51.4–68.4 tok/s**, vision enabled)
-- `omlx/gemma-4-31B-it-oQ6e-mtp` (displayed as `"gemma-4-31B-it-oQ6e-mtp (Gemma 4 31B · 6-bit · Lightning MTP · VLM)"`, **32.4–34.0 tok/s**, vision enabled)
-- `omlx/Ternary-Bonsai-2.5-27B-mlx-2bit` (displayed as `"Ternary-Bonsai-2.5-27B-mlx-2bit (2-bit Hadamard · 8.3 GB · VLM)"`, **29.7–30.1 tok/s**, vision enabled)
-- `omlx/Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed` (displayed as `"Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed (2-bit Hadamard · 8.2 GB · VLM)"`, **31.4 tok/s**, vision enabled)
-- `omlx/Step-3.5-Flash-4bit`
+### Splash (`:8001`) — 4 Registered `Qwen4-35B-A3B` Models (`Splash 1.9.2-m1` / `SplashControl v1.41.0`)
 
-### GLM-5.3-Flash, Hy4-flash, ERNIE 5.5 & Inkling (MoE · MTP/DSpark/DFlash2)
-- `omlx/GLM-5.3-Flash-oQ4e-mtp` (displayed as `"GLM-5.3-Flash-oQ4e-mtp (GLM 5.3 Flash 320B · 4-bit · Lightning MTP · VLM)"`, 173.9 GB RAM, **25.9–29.9 tok/s**, TTFT **0.17s**, vision enabled)
-- `omlx/Hy4-flash-oQ4h-mtp` (displayed as `"Hy4-flash-oQ4h-mtp (Tencent Hy4-flash · oQ4h · Lightning MTP · VLM)"`, 123.4 GB RAM, **35.7 tok/s**, MTP 84.9%, vision enabled)
-- `omlx/ERNIE-5.5-Flash-Preview` (displayed as `"ERNIE-5.5-Flash-Preview (Baidu FP4 · DSpark MTP)"`, **155.4 GB RAM**, 512 experts top-10, `trust_remote_code: true`, text-only, **24.8–35.1 tok/s**, DSpark MTP **85.1% / 3.08 tok/cycle**, passed `refactor_tree` & `bugfix_dpll`, [`jundot/omlx#5753`](https://github.com/jundot/omlx/issues/5753) fixed upstream in `oMLX 0.8.5`)
-- `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` (displayed as `"Inkling-2-Mini-oQ4e-mtp (SPLASH · DFlash2 · VLM)"`, 23.1 GB RAM, **`Splash 1.7.5-m1`**, **3/3 PASS**, **`97.9 tok/s`** avg / **`104.0 tok/s`** `refactor_tree` / **`100.0 tok/s`** @70.8k, vision enabled)
-- `omlx/Inkling-2-Mini-oQ4e-mtp` (displayed as `"Inkling-2-Mini-oQ4e-mtp (Inkling 2 Mini · 4-bit · DFlash2 · VLM)"`, **16.3 GB RAM**, native oMLX `DFlash2` `#5808`, **3/3 PASS** in `310.4s`, **`64.5 tok/s`** avg, DFlash2 `81.1%` / peak `5.43 tok/cycle`, vision enabled)
-- `omlx/Inkling-Small-mxfp4` (displayed as `"Inkling-Small-mxfp4 (Inkling 1 Small · MXFP4 · VLM)"`, 130.6 GB RAM, **40.2 tok/s**, vision enabled)
-*(Note: `GLM-5.3-Flash-oQ2e-mtp` was evaluated and removed on 2026-11-13 in favor of `Qwen3.8-Flash-Next-oQ5e-mtp`.)*
+Four `Qwen4-35B-A3B` variants are registered in `~/Library/Application Support/Splash/models/` (with `qwen4-t3` / `qwen4-t2` loop adapters and `~/lora/qwen4-hermes` / `~/lora/qwen4-opencode` LoRAs, `maxContext: 1M`, `maxMemory: 128G`, `maxCacheDisk: 64G`, `kvFormat: int8`, `reasoningEffort: max`):
 
-### Coding & Reasoning
-- `omlx/flint-v1.1-MLX-8bit` (39.4 GiB, 8-bit MoE, `64.9 tok/s` in `repo`)
-- `omlx/flint-oQ8e` (**63.5–74.1 tok/s**, `2/3 PASS` in `CanItEdit`)
-- `omlx/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` (displayed as `"Qwen3.8-27B-Coder390 (VLM · MTP)"`, vision enabled)
-- `omlx/Nanbeige4.3-33B-MLX-6bit` (displayed as `"Nanbeige4.3-33B-MLX-6bit (Dense 33B · 512k Context)"`, **512k context**, 19.6 tok/s)
-- `omlx/DeepSeek-V4-Flash-0731-AWQ`
-- `omlx/DeepSeek-V4-Flash-0731-MXFP4-MLX`
-- `omlx/Qwen3-Coder-Next-MLX-9bit` (displayed as `"[HDD] Qwen3-Coder-Next-MLX-9bit"`, archived on external USB-C HDD)
+| Model in Splash (`:8001`) | Quantization (`config.json`) | Disk | RAM (Splash) | Vision (VLM) | Censorship | Key Differences |
+| :--- | :--- | ---: | ---: | :---: | :---: | :--- |
+| **`dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp`** *(active default)* | **4-bit `oQ4e`** (`base=4-bit`, `gs=64`, `624× 8-bit`) | `32.8 GiB` | ~`20 GB` | **Yes** | Uncensored | Lightest & fastest VLM variant; active default in `SplashControl` (`qwen4-t3` + `qwen4-hermes` LoRA). |
+| **`mlx-community/Qwen4-35B-A3B-oQ8e-mtp`** | **Full 8-bit `oQ8e`** (`base=8-bit`, `gs=64`, `389` 8-bit overrides) | `57.8 GiB` | ~`35 GB` | **Yes** | Official | Pure untouched Alibaba weights (no abliteration noise); reference logic/coding precision. |
+| **`mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp`** | **Full 8-bit `oQ8e`** *(identical quant: `389` 8-bit overrides)* | `57.8 GiB` | ~`35 GB` | **Yes** | Abliterated | Technically identical to official `oQ8e` (same size, MTP & VLM) — only difference is Huihui abliteration removing refusals (**4/4 PASS** in `T=3`). |
+| **`orcarouter/Qwen4-35B-A3B-abliterated-MLX`** *(`43GB`)* | **Mixed 4/5/6/8-bit** *(NOT full Q8: `base=4-bit`, `484× 8-bit`, `122× 6-bit`, `16× 5-bit`)* | `40.1 GiB` | ~`26 GB` | **No** (`--language-only`) | Abliterated | `~18 GiB` lighter than full Q8 and **text-only** (no vision encoder); fewest turns in benchmarks. |
 
-### Mixture of Experts (MoE) & Archive (`[HDD]`)
-- `omlx/MiniMax-M3-ConfigI-MLX` (vision enabled)
-- `omlx/Qwen3.5-122B-A10B-MLX-9bit` (displayed as `"[HDD] Qwen3.5-122B-A10B-MLX-9bit"`, archived on external USB-C HDD)
-- `omlx/Qwen3-235B-A22B-MLX-4bit` (displayed as `"[HDD] Qwen3-235B-A22B-MLX-4bit"`, archived on external USB-C HDD)
+*(A 5th Qwen 4 variant, **`ukisai/Swift-Qwen4-35B-A3B-MLX-8bit`** — `57.4 GiB`, full 8-bit VLM, `-25%` to `-57%` shorter `<think>` — is installed in oMLX `:8000` only, not in SplashControl.)*
 
-### General & 27B (Splash 1.7.5-m1 vs Native MLX DFlash2)
-- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (displayed as `"Qwen3.8-27B-Uncensored (SPLASH)"`, vision enabled, **3/3 PASS**, **`80.5 tok/s`** avg / **`118.0 tok/s`** peak in `omlx_bench.sh`)
-- `omlx/Qwen3.8-27B-Uncensored-MLX` (displayed as `"Qwen3.8-27B-Uncensored (MLX DFlash2)"`)
-- `omlx/Qwen3.8-27B-FP16_huzar_v1-SPLASH` (displayed as `"[HDD] Qwen3.8-27B-FP16_huzar_v1 (SPLASH)"`, `[HDD]`)
-- `omlx/Qwen3.8-27B-FP16_huzar_v1` (displayed as `"Qwen3.8-27B-FP16_huzar_v1 (MLX DFlash2)"`)
+### Qwen 4 (1M), Mistral 5 Nano (1M) & Meta Dense 30B (1M)
+- `omlx/Qwen4-35B-A3B-oQ8e-mtp` (**default & `build` agent**, **`1M` context**, **`58.8 GB` RAM**, `incoai` DFlash2, **4/4 PASS**, peak **`156.5 tok/s`**, vision)
+- `omlx/Swift-Qwen4-35B-A3B-MLX-8bit` (UkisAI 8-bit VLM, **`1M`**, `57.6 GB` RAM, `-56.6%` `<think>`, `1.85×` faster coding, **`185.0 tok/s`** JSON)
+- `omlx/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp` (full 8-bit Abliterated VLM, **`1M`**, `58.6 GB` RAM, TTFT `0.23s`, **`147.2 tok/s`**)
+- `omlx/Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (4-bit Uncensored VLM, **`1M`**, `34.0 GB` RAM, **3/3 PASS**, peak **`178.4 tok/s`**)
+- `omlx/Qwen4-35B-A3B-abliterated-MLX-43GB` (OrcaRouter mixed 4/5/6/8-bit, **`1M`**, `41.7 GB` RAM, text-only, **3/3 PASS** in `140.1s` / `11` turns)
+- `omlx/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` (Mistral 5 Nano 95B-A7B, MXFP4, **`1M`**, `54.6 GB` RAM, VLM, MTP `74.6%`, **`84.0–96.1 tok/s`** on `oMLX 0.8.8/0.8.9`)
+- `omlx/NemoChonk-Nano-95B-A7B-Uncensored-MLX-MXFP4-BF16-Vision-MTP` (Mistral 5 Nano Uncensored, MXFP4+BF16, **`1M`**, `63.4 GB` RAM, VLM, `30.1–30.6 tok/s`)
+- `omlx/Muse-Glimmer-1.5-30B-oQ6e` (Meta Dense 30B 6-bit iMatrix + DFlash2, **`1M`**, `29.2 GB` RAM, VLM, **`60.0–63.6 tok/s`** on `oMLX 0.8.9`)
 
-SPLASH variants are separate model IDs exposed by the oMLX server (`external_engine: "splash"` running **`Splash 1.7.5-m1`** with DFlash2 speculative decoding), so they are configured as their own entries rather than OpenCode `variants` (which cannot change the `modelID` sent to the server). Helper drafter checkpoints (`Qwen3.8-27B-DFlash2`, `Inkling-2-Mini-DFlash2`) are excluded from the chat picker.
+### Flash, MoE & Lightweight (SSD)
+- `omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (**67.5–97 tok/s**, VLM, `119.9 GB` RAM)
+- `omlx/Qwen3.8-Flash-Next-oQ6e-mtp` (**`plan` agent**, **60.3–100.3 tok/s**, VLM, `141.1 GB` RAM)
+- `omlx/GLM-5.3-Flash-oQ4e-mtp` (320B MoE + `incoai/GLM-5.3-Flash-DFlash2`, `174.7 GB` RAM, **`33.1–40.8 tok/s`**, TTFT `0.16–0.22s`, VLM)
+- `omlx/Inkling-2-Mini-oQ4e-mtp-SPLASH` (`external_engine: splash`, `23.1 GB` RAM, **3/3 PASS**, **`97.9 tok/s`** avg, VLM)
+- `omlx/Inkling-2-Mini-oQ4e-mtp` (native oMLX `DFlash2`, `16.3 GB` RAM, **3/3 PASS**, **`64.5 tok/s`** avg, VLM)
+- `omlx/gemma-4-12B-it-oQ8e-mtp` (8-bit Any-to-Any VLM/Audio, `13.0 GB` RAM, **51.4–68.4 tok/s**)
+- `omlx/Ternary-Bonsai-2.5-27B-mlx-2bit` (2-bit Hadamard VLM, `8.26 GB` RAM, `30.1 tok/s`)
+- `omlx/Qwen3.8-27B-Uncensored-MLX-SPLASH` (`external_engine: splash`, `15 GB` RAM, **3/3 PASS**, **`80.5 tok/s`** avg / **`118.0 tok/s`** peak)
+- `omlx/Qwen3.8-27B-Uncensored-MLX` (native MLX DFlash2, `15 GB` RAM)
 
-### Vision / OCR
-- `omlx/UI-Venus-1.5-30B-A3B-qx86-hi-mlx` (vision / UI automation)
-- `omlx/Unlimited-OCR-8bit` (vision, 32k context)
-- `omlx/olmOCR-2-7B-1025-8bit` (vision, 128k context)
-- `omlx/granite-docling-v2-2b-mlx` (displayed as `"granite-docling-v2-2b-mlx (IBM Granite Docling v2 · 8-bit MLX · OCR)"`, **`2.85 GB` RAM**, 128k context, `49.9 tok/s`, DocLang OCR)
+### Vision, OCR, GUI & Classifier (SSD)
+- `omlx/UI-Venus-1.5-30B-A3B-qx86-hi-mlx` (UI/UX vision, `30 GB` RAM, `54.7 tok/s`)
+- `omlx/offstage-macos-cua-v2-8b-mlx-8bit` (macOS GUI grounding, `9.26 GB` RAM, `61.6 tok/s`)
+- `omlx/Unlimited-OCR-2-8bit` (Baidu Unlimited-OCR v2, `3.72 GB` RAM, `128k`, **`170.1 tok/s`**)
+- `omlx/GLM-OCR-8bit` (ZAI GLM-OCR 1.1B, `1.51 GB` RAM, `128k`, **`221.1 tok/s`**)
+- `omlx/granite-docling-v2-2b-mlx` (IBM Docling v2, `2.85 GB` RAM, `128k`, `49.9 tok/s`)
+- `omlx/kev-9b-8bit` (Qwen3.5-9B decision/classifier, `8.99 GB` RAM, `temp=0.0`)
 
-### Other
-- `omlx/Laguna-S-2.1-MLX-8bit`
-- `omlx/Ornith-1.5-35B-A3B-Abliterated-MLX-BF16`
+### Archived Models (`[HDD]` on `/Volumes/Seagate_Expansion_Drive/LLM`)
+- `omlx/DeepSeek-V4-Flash-0731-MXFP4-MLX`, `omlx/ERNIE-5.5-Flash-Preview`, `omlx/Hy4-flash-oQ4h-mtp`, `omlx/Inkling-Small-mxfp4`, `omlx/MiniMax-M3-ConfigI-MLX`, `omlx/flint-v1.1-MLX-8bit`, `omlx/Laguna-S-2.1-MLX-8bit`, `omlx/Qwen3.8-27B-FP16_huzar_v1`, `omlx/Qwen3.8-27B-FP16_huzar_v1-SPLASH`
+
+SPLASH variants inside oMLX (`*-SPLASH`) are separate model IDs (`external_engine: "splash"`), while `splash_loop/default` connects directly to standalone Splash M1 on port `8001`. Helper drafter checkpoints (`incoai/Qwen4-35B-A3B-DFlash2`, `GLM-5.3-Flash-DFlash2`, `Muse-Glimmer-1.5-30B-DFlash2-MLX-4bit`, `Qwen3.8-27B-DFlash2`, `Inkling-2-Mini-DFlash2`) are excluded from the chat picker.
 
 ## 🧪 Case Study: Chrzest bojowy DeepSeek-V4-Flash (171k tokenów kontekstu)
 
@@ -142,6 +135,10 @@ Weryfikacja zachowania lokalnego serwera oMLX oraz klienta OpenCode pod ekstrema
   - Przy rozpoczynaniu nowego, niepowiązanego zadania warto utworzyć nową sesję w OpenCode, by uniknąć długiego prefillu cold-start. W sesjach wieloturowych Paged Prefix Cache redukuje kolejne odpowiedzi do kilkunastu sekund.
 
 ## Changelog
+
+### 2026-12-27 — Docs Sync, Splash `1.9.2-m1` / `SplashControl v1.41.0` & 4 Splash Models Comparison (**32 `omlx/*` + 1 `splash_loop/default`**)
+- Updated `README.md`, `Qwen4.md`, and `GEMINI.md` to match the live stack (`oMLX 0.8.9`, `Splash M1 1.9.2-m1`, `SplashControl v1.41.0`, `OpenCode v2.6.7`, `Hermes v1.1.0`), active LoRAs (`~/lora/qwen4-hermes` / `qwen4-opencode`), and the pruned **32-model** catalog (removing 14 retired entries).
+- Added a full comparison table of the **4 `Qwen4-35B-A3B` models registered in Splash (`:8001`)**: `dsif2012` 4-bit `oQ4e` VLM Uncensored (active default), `mlx-community` official 8-bit `oQ8e` VLM, `Huihui` 8-bit `oQ8e` Abliterated VLM, and `orcarouter` mixed 4/5/6/8-bit `43GB` text-only (plus `Swift-Qwen4-35B-A3B-MLX-8bit` in oMLX).
 
 ### 2026-12-13 — Splash `1.8.0-m1.1` Upgrade
 - Upgraded `/opt/homebrew/bin/splash-m1` to **`Splash 1.8.0-m1.1`** (`-4%` to `-8%` long-prompt TTFT on Qwen4, M1/M2 `nvfp4`/`Q8_0` optimizations, Inkling-2-Mini LoRA support) and pruned 16 older Splash builds (`SPLASH_M1_KEEP=2`).
