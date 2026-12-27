@@ -514,9 +514,140 @@
         }
       }
     },
+    "splash": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Splash (:8002 · OpenCode LoRA)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8002/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4-huihui-opencode": {
+          "name": "Qwen4 35B-A3B Huihui 8-bit · OpenCode LoRA · DFlash2 (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen4-huihui-loop-opencode": {
+          "name": "Qwen4 35B-A3B Huihui 8-bit · Looped T=3 · OpenCode LoRA (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen4-uncensored-opencode": {
+          "name": "Qwen4 35B-A3B Uncensored 4-bit · OpenCode LoRA · Fast (~143 t/s · 1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen4-uncensored-loop-opencode": {
+          "name": "Qwen4 35B-A3B Uncensored 4-bit · Looped T=3 · OpenCode LoRA (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen4-official-opencode": {
+          "name": "Qwen4 35B-A3B Official 8-bit · OpenCode LoRA · DFlash2 (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen4-swift-opencode": {
+          "name": "Swift Qwen4 35B-A3B 8-bit (-54% think) · OpenCode LoRA (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen38-27b-opencode": {
+          "name": "Qwen3.8 27B Dense Uncensored · OpenCode LoRA · DFlash2 (256K)",
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "inkling2-mini-opencode": {
+          "name": "Inkling-2-Mini 4-bit · OpenCode LoRA · DFlash2 (256K · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "muse-glimmer-1.5": {
+          "name": "Muse-Glimmer 1.5 30B 6-bit · DFlash2 (1M · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen38-flash-next": {
+          "name": "Qwen3.8 Flash-Next oQ5e · 120 GB (256K · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "ternary-bonsai-27b": {
+          "name": "Ternary Bonsai 2.5 27B 2-bit · 8.3 GB (256K · VLM)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        }
+      }
+    },
     "splash_loop": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Splash Looped-Qwen4 (:8001)",
+      "name": "Splash GUI Manual (:8001)",
       "options": {
         "baseURL": "http://127.0.0.1:8001/v1",
         "apiKey": "local"
